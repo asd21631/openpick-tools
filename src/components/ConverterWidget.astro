@@ -1,0 +1,244 @@
+---
+import type { Locale, ToolPreset } from '../data/presets';
+
+interface Props {
+  preset: ToolPreset;
+  lang: Locale;
+}
+
+const { preset, lang } = Astro.props;
+const isKo = lang === 'ko';
+const acceptAttr =
+  preset.mode === 'pdf-to-jpg'
+    ? 'application/pdf,.pdf'
+    : preset.mode === 'heic-to-jpg'
+      ? '.heic,.heif,image/heic,image/heif'
+      : 'image/*';
+const dropHint =
+  preset.mode === 'pdf-to-jpg'
+    ? isKo
+      ? 'PDF 파일 지원 · 페이지별 고화질 JPG 추출'
+      : 'Supports PDF files · Extracts every page as JPG'
+    : preset.mode === 'heic-to-jpg'
+      ? isKo
+        ? '아이폰 HEIC/HEIF 지원 · 여러 장 일괄 변환 가능'
+        : 'Supports iPhone HEIC/HEIF · Batch conversion supported'
+      : isKo
+        ? 'JPG, PNG, WebP 지원 · 여러 장 일괄 처리 가능'
+        : 'Supports JPG, PNG, WebP · Batch processing supported';
+const showImageControls = preset.mode === 'compress' || preset.mode === 'resize';
+---
+
+<section
+  class="card"
+  id="converter-root"
+  data-mode={preset.mode}
+  data-lang={lang}
+  data-defaults={JSON.stringify(preset.defaults)}
+>
+  <div class="dropzone" id="dropzone" tabindex="0" role="button">
+    <input
+      type="file"
+      id="file-input"
+      accept={acceptAttr}
+      multiple={preset.mode !== 'pdf-to-jpg'}
+      hidden
+    />
+    <p style="margin: 0 0 6px; font-weight: 600;">
+      {isKo ? '여기에 파일을 드래그하거나 클릭해서 선택하세요' : 'Drop files here or click to select'}
+    </p>
+    <p style="margin: 0; font-size: 0.85rem; color: var(--muted);">
+      {dropHint}
+    </p>
+  </div>
+
+  {showImageControls && (
+    <div class="controls">
+      <div class="field">
+        <label for="target-kb">{isKo ? '목표 용량 (KB, 선택)' : 'Target Size (KB, optional)'}</label>
+        <input
+          id="target-kb"
+          type="number"
+          min="5"
+          step="5"
+          value={preset.defaults.targetKb ?? ''}
+        />
+      </div>
+
+      {preset.mode === 'resize' && (
+        <>
+          <div class="field">
+            <label for="out-width">{isKo ? '가로 (px)' : 'Width (px)'}</label>
+            <input id="out-width" type="number" min="16" value={preset.defaults.width ?? ''} />
+          </div>
+          <div class="field">
+            <label for="out-height">{isKo ? '세로 (px)' : 'Height (px)'}</label>
+            <input id="out-height" type="number" min="16" value={preset.defaults.height ?? ''} />
+          </div>
+        </>
+      )}
+
+      <div class="field">
+        <label for="out-format">{isKo ? '출력 형식' : 'Output Format'}</label>
+        <select id="out-format">
+          <option value="image/jpeg" selected={preset.defaults.format === 'image/jpeg'}>JPG</option>
+          <option value="image/webp" selected={preset.defaults.format === 'image/webp'}>WebP</option>
+          <option value="image/png" selected={preset.defaults.format === 'image/png'}>PNG</option>
+        </select>
+      </div>
+    </div>
+  )}
+
+  <div class="actions">
+    <button type="button" class="btn" id="run-btn" disabled>
+      {isKo ? '변환 시작' : 'Convert Files'}
+    </button>
+    <button type="button" class="btn btn-secondary" id="zip-btn" hidden>
+      {isKo ? 'ZIP으로 한 번에 다운로드' : 'Download All as ZIP'}
+    </button>
+  </div>
+
+  <div class="results" id="results"></div>
+</section>
+
+<script>
+  import {
+    createZipBlob,
+    heicToJpg,
+    imagesToA4Pdf,
+    pdfToJpgs,
+    processImage,
+    type ProcessedResult,
+  } from '../lib/converter';
+
+  const root = document.getElementById('converter-root') as HTMLElement;
+  const mode = root.dataset.mode!;
+  const lang = root.dataset.lang!;
+  const defaults = JSON.parse(root.dataset.defaults || '{}');
+  const isKo = lang === 'ko';
+
+  const dropzone = document.getElementById('dropzone') as HTMLElement;
+  const fileInput = document.getElementById('file-input') as HTMLInputElement;
+  const runBtn = document.getElementById('run-btn') as HTMLButtonElement;
+  const zipBtn = document.getElementById('zip-btn') as HTMLButtonElement;
+  const resultsEl = document.getElementById('results') as HTMLElement;
+
+  let selectedFiles: File[] = [];
+  let lastResults: ProcessedResult[] = [];
+
+  function setFiles(files: FileList | File[]) {
+    const arr = Array.from(files);
+    selectedFiles =
+      mode === 'pdf-to-jpg'
+        ? arr.filter((f) => f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf'))
+        : mode === 'heic-to-jpg'
+          ? arr.filter((f) => /\.(heic|heif)$/i.test(f.name) || f.type.includes('heic') || f.type.includes('heif'))
+          : arr.filter((f) => f.type.startsWith('image/'));
+    runBtn.disabled = selectedFiles.length === 0;
+    zipBtn.hidden = true;
+    resultsEl.innerHTML = selectedFiles.length
+      ? `<div class="result-meta">${selectedFiles.length} ${isKo ? '개 파일 선택됨' : 'file(s) selected'}</div>`
+      : '';
+  }
+
+  dropzone.addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', () => {
+    if (fileInput.files) setFiles(fileInput.files);
+  });
+  dropzone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    dropzone.classList.add('dragover');
+  });
+  dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+  dropzone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropzone.classList.remove('dragover');
+    if (e.dataTransfer?.files) setFiles(e.dataTransfer.files);
+  });
+
+  function downloadBlob(blob: Blob, filename: string) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  runBtn.addEventListener('click', async () => {
+    if (selectedFiles.length === 0) return;
+    runBtn.disabled = true;
+    runBtn.textContent = isKo ? '처리 중...' : 'Processing...';
+    resultsEl.innerHTML = '';
+    lastResults = [];
+
+    try {
+      if (mode === 'images-to-pdf') {
+        const res = await imagesToA4Pdf(selectedFiles);
+        lastResults.push(res);
+      } else if (mode === 'heic-to-jpg') {
+        for (const file of selectedFiles) {
+          lastResults.push(await heicToJpg(file));
+        }
+      } else if (mode === 'pdf-to-jpg') {
+        for (const file of selectedFiles) {
+          const pages = await pdfToJpgs(file);
+          lastResults.push(...pages);
+        }
+      } else {
+        const targetKb = Number((document.getElementById('target-kb') as HTMLInputElement | null)?.value) || undefined;
+        const width = Number((document.getElementById('out-width') as HTMLInputElement | null)?.value) || undefined;
+        const height = Number((document.getElementById('out-height') as HTMLInputElement | null)?.value) || undefined;
+        const format = ((document.getElementById('out-format') as HTMLSelectElement | null)?.value ?? 'image/jpeg') as
+          | 'image/jpeg'
+          | 'image/webp'
+          | 'image/png';
+
+        for (const file of selectedFiles) {
+          const res = await processImage(file, {
+            targetKb,
+            width,
+            height,
+            format,
+            fit: defaults.fit ?? 'contain',
+          });
+          lastResults.push(res);
+        }
+      }
+
+      for (const item of lastResults) {
+        const kb = (item.sizeBytes / 1024).toFixed(1);
+        const row = document.createElement('div');
+        row.className = 'result-row';
+        row.innerHTML = `
+          <div>
+            <div style="font-weight: 600;">${item.filename}</div>
+            <div class="result-meta">
+              <span class="${item.metTarget ? 'status-ok' : 'status-warn'}">
+                ${item.metTarget ? '✓' : '!'} ${kb} KB
+              </span>
+              · ${item.width}×${item.height}px
+            </div>
+          </div>
+          <button type="button" class="btn btn-secondary">${isKo ? '다운로드' : 'Download'}</button>
+        `;
+        row.querySelector('button')!.addEventListener('click', () => downloadBlob(item.blob, item.filename));
+        resultsEl.appendChild(row);
+      }
+
+      zipBtn.hidden = lastResults.length < 2;
+    } catch (err) {
+      resultsEl.innerHTML = `<div class="status-warn">${isKo ? '변환 중 오류가 발생했습니다.' : 'Conversion failed.'}</div>`;
+      console.error(err);
+    } finally {
+      runBtn.disabled = false;
+      runBtn.textContent = isKo ? '변환 시작' : 'Convert Files';
+    }
+  });
+
+  zipBtn.addEventListener('click', async () => {
+    if (lastResults.length < 2) return;
+    const zipBlob = await createZipBlob(lastResults);
+    downloadBlob(zipBlob, 'converted_files.zip');
+  });
+</script>

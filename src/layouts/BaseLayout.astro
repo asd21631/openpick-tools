@@ -1,0 +1,61 @@
+---
+import '../styles/global.css';
+import type { Locale } from '../data/presets';
+
+interface Props {
+  title: string;
+  description: string;
+  lang: Locale;
+  pathWithoutLang?: string;
+}
+
+const { title, description, lang, pathWithoutLang = '' } = Astro.props;
+const base = (Astro.site?.toString() ?? 'https://tools.openpick.kr').replace(/\/$/, '');
+const otherLang: Locale = lang === 'en' ? 'ko' : 'en';
+const otherHref = `/${otherLang}/${pathWithoutLang}`.replace(/\/+$/, '/');
+const homeHref = `/${lang}/`;
+const canonicalUrl = `${base}/${lang}/${pathWithoutLang}`.replace(/([^:])\/+/g, '$1/');
+const enUrl = `${base}/en/${pathWithoutLang}`.replace(/([^:])\/+/g, '$1/');
+const koUrl = `${base}/ko/${pathWithoutLang}`.replace(/([^:])\/+/g, '$1/');
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="ko" href={koUrl} />
+    <link rel="alternate" hreflang="x-default" href={koUrl} />
+  </head>
+  <body>
+    <header>
+      <div class="container nav">
+        <a href={homeHref} class="brand">OpenPick</a>
+        <nav class="nav-links">
+          <a href={homeHref}>{lang === 'ko' ? '전체 도구' : 'All Tools'}</a>
+          <a href={otherHref} class="lang-pill">
+            {lang === 'ko' ? 'English' : '한국어'}
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <slot />
+    </main>
+
+    <footer>
+      <div class="container">
+        {
+          lang === 'ko'
+            ? '100% 브라우저 로컬 처리 · 파일은 서버로 전송되거나 저장되지 않습니다.'
+            : '100% in-browser processing · Your files are never uploaded or stored on any server.'
+        }
+      </div>
+    </footer>
+  </body>
+</html>

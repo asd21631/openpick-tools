@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { TOOL_CATEGORIES, TOOL_PRESETS, type Locale } from '../../data/presets';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'ko' } }];
+}
+
+const lang = Astro.params.lang as Locale;
+const isKo = lang === 'ko';
+const defaultCategory = 'compress';
+---
+
+<BaseLayout
+  lang={lang}
+  title={
+    isKo
+      ? 'OpenPick — 100% 브라우저 로컬 파일·이미지 규격 변환기'
+      : 'OpenPick — 100% In-Browser File & Image Size Converters'
+  }
+  description={
+    isKo
+      ? '서버 업로드 없이 브라우저에서 바로 이미지 50KB·100KB 압축, 증명사진 3.5x4.5cm, 서명 20KB, A4 PDF 합치기를 처리하세요.'
+      : 'Compress images to 50KB/100KB, resize passport photos, format signatures, and combine images to A4 PDF—100% locally in your browser.'
+  }
+>
+  <section class="hero" style="margin-bottom: 18px;">
+    <span class="badge">{isKo ? '서버 업로드 0% · 무료' : 'Zero Uploads · 100% Local'}</span>
+    <h1>
+      {isKo ? '제출 규격에 딱 맞추는 로컬 파일 변환기' : 'Exact-Spec Local File & Image Tools'}
+    </h1>
+    <p class="subtitle">
+      {
+        isKo
+          ? '형식·용량(KB)·해상도를 브라우저 안에서 한 번에 맞춥니다.'
+          : 'Hit exact file size (KB), pixel dimensions, and format requirements in one step.'
+      }
+    </p>
+  </section>
+
+  <div class="tabs" role="tablist" id="category-tabs">
+    {
+      TOOL_CATEGORIES.map((cat) => (
+        <button
+          type="button"
+          role="tab"
+          class={`tab-btn ${cat.id === defaultCategory ? 'active' : ''}`}
+          data-cat={cat.id}
+          aria-selected={cat.id === defaultCategory ? 'true' : 'false'}
+        >
+          {cat.label[lang]}
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="grid" id="tool-grid">
+    {
+      TOOL_PRESETS.map((preset) => (
+        <a
+          href={`/${lang}/${preset.slug}/`}
+          class="tool-card"
+          data-category={preset.category}
+          hidden={preset.category !== defaultCategory}
+        >
+          <span class="badge" style="margin-bottom: 4px;">
+            {preset.badge[lang]}
+          </span>
+          <h3>{preset.h1[lang]}</h3>
+          <p>{preset.subtitle[lang]}</p>
+        </a>
+      ))
+    }
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll<HTMLButtonElement>('#category-tabs .tab-btn');
+    const cards = document.querySelectorAll<HTMLAnchorElement>('#tool-grid .tool-card');
+
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.dataset.cat;
+        tabs.forEach((t) => {
+          const isActive = t === btn;
+          t.classList.toggle('active', isActive);
+          t.setAttribute('aria-selected', String(isActive));
+        });
+        cards.forEach((card) => {
+          card.hidden = selected !== 'all' && card.dataset.category !== selected;
+        });
+      });
+    });
+  </script>
+</BaseLayout>

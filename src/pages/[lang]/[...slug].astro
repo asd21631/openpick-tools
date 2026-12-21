@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ConverterWidget from '../../components/ConverterWidget.astro';
+import { TOOL_PRESETS, type Locale, type ToolPreset } from '../../data/presets';
+
+export function getStaticPaths() {
+  const locales: Locale[] = ['en', 'ko'];
+  return locales.flatMap((lang) =>
+    TOOL_PRESETS.map((preset) => ({
+      params: { lang, slug: preset.slug },
+      props: { preset },
+    })),
+  );
+}
+
+const lang = Astro.params.lang as Locale;
+const { preset } = Astro.props as { preset: ToolPreset };
+const isKo = lang === 'ko';
+---
+
+<BaseLayout
+  lang={lang}
+  title={preset.title[lang]}
+  description={preset.description[lang]}
+  pathWithoutLang={`${preset.slug}/`}
+>
+  <section class="hero">
+    <span class="badge">{preset.badge[lang]}</span>
+    <h1>{preset.h1[lang]}</h1>
+    <p class="subtitle">{preset.subtitle[lang]}</p>
+    <div class="privacy-bar">
+      <span>✓ {isKo ? '서버 업로드 없음' : 'Zero server uploads'}</span>
+      <span>✓ {isKo ? '회원가입 불필요' : 'No signup required'}</span>
+      <span>✓ {isKo ? '브라우저 로컬 처리' : '100% in-browser'}</span>
+    </div>
+  </section>
+
+  <ConverterWidget preset={preset} lang={lang} />
+
+  <section class="faq-section">
+    <h2>{isKo ? '자주 묻는 질문' : 'Frequently Asked Questions'}</h2>
+    {
+      preset.faqs.map((faq) => (
+        <div class="faq-item">
+          <h3>{faq.q[lang]}</h3>
+          <p>{faq.a[lang]}</p>
+        </div>
+      ))
+    }
+  </section>
+</BaseLayout>
