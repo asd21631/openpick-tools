@@ -74,6 +74,29 @@ const defaultCategory = 'compress';
     }
   </div>
 
+  <section style="margin-top: 28px;">
+    <h2 style="font-size: 1.05rem; margin: 0 0 12px; color: var(--muted);">
+      {isKo ? '다른 OpenPick 서비스' : 'More OpenPick Apps'}
+    </h2>
+    <div class="grid">
+      <a href="/cost/" class="tool-card">
+        <span class="badge" style="margin-bottom: 4px;">AI · Cloud</span>
+        <h3>{isKo ? 'AI·클라우드 비용 비교기' : 'AI & Cloud Cost Simulator'}</h3>
+        <p>{isKo ? 'OpenAI·Gemini·Claude 및 클라우드 월 비용 실시간 비교' : 'Compare LLM APIs & cloud hosting monthly costs'}</p>
+      </a>
+      <a href="/overlay/" class="tool-card">
+        <span class="badge" style="margin-bottom: 4px;">OBS Studio</span>
+        <h3>{isKo ? 'OBS 방송 오버레이 팩' : 'OBS Streamer Overlay Pack'}</h3>
+        <p>{isKo ? 'URL 하나로 쓰는 방송 카운트다운·뽀모도로·웹캠 프레임' : '5 neon retro browser-source overlays with live customizer'}</p>
+      </a>
+      <a href="/report/" class="tool-card">
+        <span class="badge" style="margin-bottom: 4px;">B2B PDF</span>
+        <h3>{isKo ? '시공·청소 현장 완료 보고서' : 'Field Work PDF Report'}</h3>
+        <p>{isKo ? '작업 전·후 사진으로 고객 제출용 A4 PDF 1분 생성' : 'Generate A4 before/after completion PDFs on mobile'}</p>
+      </a>
+    </div>
+  </section>
+
   <CoupangBanner lang={lang} />
 
   <script>

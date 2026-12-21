@@ -8,6 +8,13 @@ export const GET: APIRoute = ({ site }) => {
   const urls: string[] = [
     ...locales.map((l) => `${base}/${l}/`),
     ...locales.flatMap((l) => TOOL_PRESETS.map((p) => `${base}/${l}/${p.slug}/`)),
+    `${base}/cost/`,
+    `${base}/cost/compare/cloudflare-vs-vercel/`,
+    `${base}/cost/compare/openai-vs-gemini/`,
+    `${base}/cost/compare/openai-vs-claude/`,
+    `${base}/cost/compare/netlify-vs-railway/`,
+    `${base}/overlay/`,
+    `${base}/report/`,
   ];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>현장보고서 Pro — 시공·청소업체 완료 보고서 PDF 1분 자동 생성</title>
+    <meta
+      name="description"
+      content="인테리어, 입주청소, 설비·수리 현장에서 전후 사진과 메모만 넣으면 고객 제출용 A4 완료 보고서 PDF가 1분 만에 완성됩니다."
+    />
+    <script type="module" crossorigin src="/report/assets/index-B95N9KBB.js"></script>
+    <link rel="stylesheet" crossorigin href="/report/assets/index-BPSt4LMZ.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <div class="brand">현장보고서 <span>Pro</span></div>
+        <a href="#pricing" class="pill-btn">요금제 보기</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <span class="badge">시공 · 입주청소 · 설비업체 전용</span>
+        <h1>현장에서 사진만 올리면<br />고객 제출용 A4 보고서 PDF 완성</h1>
+        <p class="sub">
+          업체 로고 · 작업 전후 사진 비교 · 특이사항까지 깔끔하게 정리해 카톡으로 바로 보내세요.
+        </p>
+      </section>
+
+      <div class="card">
+        <h2 class="sec-title">1. 업체 정보 <small>(브라우저에 자동 저장)</small></h2>
+        <div class="grid-2">
+          <div class="field">
+            <label for="company-name">업체명</label>
+            <input id="company-name" type="text" placeholder="예: 오픈픽 인테리어" />
+          </div>
+          <div class="field">
+            <label for="company-phone">담당자 연락처</label>
+            <input id="company-phone" type="text" placeholder="예: 010-1234-5678" />
+          </div>
+          <div class="field">
+            <label for="manager-name">담당자명</label>
+            <input id="manager-name" type="text" placeholder="예: 김민수 팀장" />
+          </div>
+          <div class="field">
+            <label for="company-logo">업체 로고 (선택)</label>
+            <input id="company-logo" type="file" accept="image/*" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="sec-title">2. 현장 기본 정보</h2>
+        <div class="grid-2">
+          <div class="field">
+            <label for="site-name">현장명 / 주소</label>
+            <input id="site-name" type="text" placeholder="예: 강남구 역삼동 래미안 102동 504호" />
+          </div>
+          <div class="field">
+            <label for="work-date">작업 일자</label>
+            <input id="work-date" type="date" />
+          </div>
+          <div class="field">
+            <label for="work-type">작업 구분</label>
+            <select id="work-type">
+              <option value="입주청소 완료 보고서">입주청소 완료 보고서</option>
+              <option value="인테리어 시공 완료 보고서">인테리어 시공 완료 보고서</option>
+              <option value="설비·수리 작업 완료 보고서">설비·수리 작업 완료 보고서</option>
+              <option value="방수·도장 시공 완료 보고서">방수·도장 시공 완료 보고서</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="work-summary">종합 작업 내용 / 특이사항</label>
+            <input id="work-summary" type="text" placeholder="예: 전체 실리콘 마감 및 주방 후드 분해 세척 완료" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-head">
+          <h2 class="sec-title" style="margin: 0">3. 구역별 전·후 사진</h2>
+          <button type="button" id="add-zone-btn" class="btn-secondary">+ 구역 추가</button>
+        </div>
+        <div id="zones-container" class="zones"></div>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="generate-btn" class="btn-primary">
+          A4 완료 보고서 PDF 생성 및 다운로드
+        </button>
+        <span id="status-text" class="status"></span>
+      </div>
+
+      <section id="pricing" class="pricing">
+        <h2>심플한 요금제</h2>
+        <div class="grid-2">
+          <div class="price-card">
+            <h3>무료 체험</h3>
+            <div class="price">0원<span> / 월</span></div>
+            <ul>
+              <li>월 3건 A4 PDF 보고서 생성</li>
+              <li>작업 전·후 사진 자동 비교 배치</li>
+              <li>모바일 즉시 다운로드</li>
+            </ul>
+          </div>
+          <div class="price-card featured">
+            <span class="badge">추천</span>
+            <h3>프로 플랜</h3>
+            <div class="price">29,000원<span> / 월</span></div>
+            <ul>
+              <li>무제한 A4 PDF 보고서 생성</li>
+              <li>업체 로고·서명·연락처 고정 저장</li>
+              <li>카톡 공유용 링크 & 팀원 3명 공유</li>
+            </ul>
+            <a href="#company-name" class="btn-primary" style="display: block; text-align: center; margin-top: 12px">
+              지금 무료로 먼저 써보기
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+  </body>
+</html>
