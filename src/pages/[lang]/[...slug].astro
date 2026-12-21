@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ConverterWidget from '../../components/ConverterWidget.astro';
+import CoupangBanner from '../../components/CoupangBanner.astro';
 import { TOOL_PRESETS, type Locale, type ToolPreset } from '../../data/presets';
 
 export function getStaticPaths() {
@@ -36,6 +37,8 @@ const isKo = lang === 'ko';
   </section>
 
   <ConverterWidget preset={preset} lang={lang} />
+
+  <CoupangBanner lang={lang} />
 
   <section class="faq-section">
     <h2>{isKo ? '자주 묻는 질문' : 'Frequently Asked Questions'}</h2>

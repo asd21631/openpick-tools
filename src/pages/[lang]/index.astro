@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CoupangBanner from '../../components/CoupangBanner.astro';
 import { TOOL_CATEGORIES, TOOL_PRESETS, type Locale } from '../../data/presets';
 
 export function getStaticPaths() {
@@ -72,6 +73,8 @@ const defaultCategory = 'compress';
       ))
     }
   </div>
+
+  <CoupangBanner lang={lang} />
 
   <script>
     const tabs = document.querySelectorAll<HTMLButtonElement>('#category-tabs .tab-btn');
