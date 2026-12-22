@@ -20,6 +20,10 @@ export const GET: APIRoute = ({ site }) => {
     `${base}/soundboard/`,
     `${base}/sudoku/`,
     `${base}/report/`,
+    `${base}/cleaning-bid/`,
+    `${base}/embroidery-calc/`,
+    `${base}/airbnb-guide/`,
+    `${base}/n8n-packs/`,
   ];
 
   const today = new Date().toISOString().slice(0, 10);

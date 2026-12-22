@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-5292655524983549" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5292655524983549" crossorigin="anonymous"></script>
+<title>Commercial Cleaning Bid Calculator</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09131c;color:#eff6ff;font:16px/1.5 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:32px 5%}nav,header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+a,small{color:#61e7c0}small{font-weight:750;letter-spacing:2px}h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.045em;margin:32px 0 22px}h2{font-size:20px;margin:0 0 16px}
+.grid,.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+section,footer{background:#122231;border:1px solid #293d4d;border-radius:20px;padding:24px}
+label,p{font-size:14px;color:#b9cbda}input{display:block;width:100%;background:#09141e;color:white;padding:12px;border:1px solid #395065;border-radius:9px;margin-top:6px;font:inherit;font-size:16px}input:invalid{border-color:salmon}input:focus{outline:2px solid #61e7c0}
+button,.buy{background:#61e7c0;color:#082621;padding:13px 20px;border:0;border-radius:10px;font:bold 15px system-ui;cursor:pointer;text-decoration:none}
+article{background:white;color:#172c39;padding:26px;border-radius:14px;overflow-wrap:anywhere}article p{color:#476071;white-space:pre-line}article small{color:#087359}.row{padding:12px 0;border-bottom:1px solid #dbe3e7;font-size:14px}strong{font-size:30px;letter-spacing:-1px}aside{margin-bottom:20px}aside b{display:block;font-size:23px}footer{margin-top:24px}footer p{margin:5px 0}img{max-height:70px;max-width:145px}hr{border:0;border-top:1px solid #dae2e7;margin:20px 0}li{list-style:"□  ";font-size:14px}ul{padding-left:18px}button{width:100%;margin-top:18px}button:disabled{opacity:.45}
+@media(max-width:760px){.grid{grid-template-columns:1fr}main{padding:20px 4%}section,article{padding:16px}.fields{gap:12px}}
+@media print{body,main,.grid,section,article{display:block;background:white;color:black;padding:0;margin:0;border:none}nav,h1,form,aside,button,footer,ins,iframe{display:none!important}article{break-inside:avoid}body:has([hidden]#quote) main{display:none}}
+</style></head><body><main>
+<nav><small>✦ &nbsp; CLEANING BID &nbsp; / &nbsp; FREE</small><a href="/ko/">Home</a></nav>
+<h1>Commercial cleaning calculator</h1>
+<div class="grid"><form id="inputs"><section><h2>Job details</h2><div class="fields"><label>Office area (sq ft)<input required type="number" id="area" value="10000" min="1" max="10000000" step="1"></label>
+<label>Restrooms<input required type="number" id="rooms" value="3" min="0" max="10000" step="1"></label>
+<label>Visits per week<input required type="number" id="visits" value="5" min="1" max="7" step="1"></label>
+<label>Labor ($/hour)<input required type="number" id="rate" value="22" min="0.01" max="10000" step="0.01"></label>
+<label>Overhead (%)<input required type="number" id="over" value="20" min="0" max="500" step="0.01"></label>
+<label>Target margin (%)<input required type="number" id="margin" value="25" min="0" max="99" step="0.01"></label>
+</div>
+<p>Assumes 3,000 sq ft per labor hour plus 15 minutes per restroom. Monthly visits use 52 weeks ÷ 12. Overhead applies to labor cost. Price equals total cost divided by one minus the target margin.</p>
+</section></form>
+<section><aside id="stats" aria-live="polite"></aside>
+<article id="quote"><header><small>SERVICE ESTIMATE</small><span id="date"></span></header>
+
+<div class="row">Office area <b id="size"></b></div>
+<div class="row">Restrooms <b id="count"></b></div>
+<div class="row">Service frequency <b id="frequency"></b></div>
+<div class="row">Monthly service <strong id="price"></strong></div>
+
+<p>USD • Before tax. Final scope and pricing subject to site inspection.</p></article>
+<button id="printBtn">Print estimate / Save PDF</button></section></div>
+<footer><div><b>Cleaning Bid Pro Pack · $49</b><p>Add your logo, customize checklists and create unlimited client proposal PDFs offline.</p></div><a class="buy" href="https://2829597162198.gumroad.com/l/cleaning-bid-pro">Get Pro on Gumroad ↗</a></footer></main>
+<script>
+const el=id=>document.getElementById(id), num=id=>el(id).valueAsNumber;
+const money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD'});
+el('date').textContent=new Date().toLocaleDateString('en-US',{dateStyle:'medium'});
+function update(){
+ const invalid=!el('inputs').checkValidity();
+ el('quote').hidden=el('printBtn').disabled=invalid;
+ if(invalid){el('stats').textContent='Check the highlighted fields and enter valid values.';return}
+ const hours=num('area')/3000+num('rooms')*15/60;
+ const monthly=hours*num('visits')*52/12;
+ const cost=monthly*num('rate')*(1+num('over')/100);
+ const price=Math.ceil(cost*100/(1-num('margin')/100))/100;
+ el('stats').innerHTML='<small>INTERNAL ESTIMATE</small><b>'+hours.toFixed(2)+' labor hours / visit</b>'+monthly.toFixed(2)+' hours / month · '+money(cost)+' cost<b>'+money(price-cost)+' net / month</b>'+((price-cost)/price*100).toFixed(2)+'% estimated margin';
+ el('size').textContent=num('area').toLocaleString('en-US')+' sq ft';
+ el('count').textContent=num('rooms');
+ el('frequency').textContent=num('visits')+' × per week';
+ el('price').textContent=money(price);
+ 
+}
+el('inputs').oninput=update;
+el('printBtn').onclick=()=>window.print();
+
+update();
+</script><script>(function(){if(navigator.sendBeacon){navigator.sendBeacon('https://openpick.kr/api/track/click',new Blob([JSON.stringify({target_type:'tools_pv',label:'tools:pv',path:location.pathname})],{type:'text/plain'}));}document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a)return;var h=a.href||'',t=h.indexOf('coupang.com')!==-1?'coupang':h.indexOf('gumroad.com')!==-1?'gumroad':h.indexOf('vultr.com')!==-1?'vultr':'';if(!t||!navigator.sendBeacon)return;navigator.sendBeacon('https://openpick.kr/api/track/click',new Blob([JSON.stringify({target_type:t,label:'tools:'+(a.textContent||'').trim().slice(0,40),path:location.pathname})],{type:'text/plain'}));});})();</script></body></html>

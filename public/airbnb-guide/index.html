@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Airbnb & STR Digital Check-in Guidebook Builder + ROI Calculator | OpenPick</title>
+    <meta
+      name="description"
+      content="Build a mobile check-in welcome guidebook for Airbnb & VRBO guests and calculate your short-term rental monthly net profit—100% free in your browser."
+    />
+    <meta name="google-adsense-account" content="ca-pub-5292655524983549" />
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5292655524983549"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+      :root {
+        --bg: #0b0f17;
+        --surface: #131a26;
+        --surface-2: #1c2638;
+        --border: #28354d;
+        --text: #eef2f8;
+        --muted: #94a3b8;
+        --accent: #f43f5e;
+        --ok: #22c55e;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+      .wrap { max-width: 1020px; margin: 0 auto; padding: 20px 18px 60px; }
+      header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
+      a { color: inherit; text-decoration: none; }
+      .brand { font-weight: 800; font-size: 1.1rem; }
+      .brand span { color: var(--accent); }
+      .badge { display: inline-block; font-size: 0.76rem; font-weight: 700; color: #fda4af; background: rgba(244,63,94,0.14); border: 1px solid rgba(244,63,94,0.35); padding: 3px 10px; border-radius: 999px; }
+      h1 { margin: 10px 0 8px; font-size: clamp(1.6rem, 3.2vw, 2.3rem); line-height: 1.2; }
+      .sub { margin: 0 0 24px; color: var(--muted); }
+      .split { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px; align-items: start; }
+      @media (max-width: 820px) { .split { grid-template-columns: 1fr; } }
+      .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 18px; }
+      .card h2 { margin: 0 0 14px; font-size: 1.08rem; }
+      .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+      label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; }
+      input, textarea { width: 100%; padding: 9px 11px; border-radius: 9px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font: inherit; font-size: 0.9rem; }
+      textarea { min-height: 70px; resize: vertical; }
+      .phone { background: #fff; color: #0f172a; border-radius: 26px; border: 8px solid #1e293b; overflow: hidden; box-shadow: 0 18px 40px rgba(0,0,0,0.45); }
+      .phone-hero { background: linear-gradient(135deg, #f43f5e, #fb7185); color: #fff; padding: 20px 18px; }
+      .phone-hero h3 { margin: 0 0 4px; font-size: 1.2rem; }
+      .phone-hero p { margin: 0; font-size: 0.85rem; opacity: 0.92; }
+      .phone-body { padding: 16px; display: flex; flex-direction: column; gap: 12px; font-size: 0.88rem; }
+      .p-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; }
+      .p-box strong { display: block; font-size: 0.78rem; color: #64748b; text-transform: uppercase; margin-bottom: 4px; }
+      .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+      .kpi { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; }
+      .kpi small { display: block; font-size: 0.75rem; color: var(--muted); }
+      .kpi strong { font-size: 1.25rem; color: var(--ok); }
+      .btn { display: inline-block; padding: 11px 18px; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 700; border: none; cursor: pointer; font-size: 0.92rem; }
+      .btn-sec { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+      .upsell { background: linear-gradient(135deg, rgba(244,63,94,0.14), rgba(19,26,38,1)); border: 1px solid rgba(244,63,94,0.4); border-radius: 16px; padding: 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="/en/" class="brand">OpenPick <span>HostKit</span></a>
+        <a href="/ko/" style="font-size:0.88rem;color:var(--muted);">All Tools →</a>
+      </header>
+
+      <span class="badge">Airbnb · VRBO · Booking.com Hosts</span>
+      <h1>Digital Check-in Guidebook Builder & STR Profit Calculator</h1>
+      <p class="sub">
+        Preview a clean mobile welcome guide for guests and export a standalone HTML page—plus estimate your monthly rental cashflow.
+      </p>
+
+      <div class="split">
+        <div>
+          <div class="card">
+            <h2>1. Guest Welcome Guidebook Details</h2>
+            <div class="grid-2">
+              <div><label>Property Name</label><input id="g-name" value="Sunset Loft Downtown" /></div>
+              <div><label>Check-in / Check-out</label><input id="g-time" value="3:00 PM / 11:00 AM" /></div>
+              <div><label>Wi-Fi Network</label><input id="g-wifi" value="SunsetLoft_5G" /></div>
+              <div><label>Wi-Fi Password</label><input id="g-pass" value="welcome2026" /></div>
+            </div>
+            <div style="margin-top:12px;"><label>Door Access Instructions</label><textarea id="g-door">Keypad code is the last 4 digits of your phone number followed by #.</textarea></div>
+            <div style="margin-top:12px;"><label>House Rules & Local Picks</label><textarea id="g-rules">No smoking indoors. Quiet hours after 10 PM. Try Roastery Cafe 2 mins away!</textarea></div>
+            <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" id="dl-sample" class="btn">Download Free Mobile Guide HTML</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>2. Short-Term Rental Monthly ROI Calculator</h2>
+            <div class="grid-2">
+              <div><label>Nightly Rate ($)</label><input id="r-rate" type="number" value="145" /></div>
+              <div><label>Occupancy (%)</label><input id="r-occ" type="number" value="68" min="1" max="100" /></div>
+              <div><label>Monthly Rent / Mortgage ($)</label><input id="r-rent" type="number" value="1600" /></div>
+              <div><label>Utilities & Supplies ($)</label><input id="r-util" type="number" value="280" /></div>
+            </div>
+            <div class="kpi-row">
+              <div class="kpi"><small>Gross Revenue</small><strong id="o-gross">$0</strong></div>
+              <div class="kpi"><small>Platform Fee (3%)</small><strong id="o-fee" style="color:#f59e0b;">$0</strong></div>
+              <div class="kpi"><small>Est. Net Profit</small><strong id="o-net">$0</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="phone">
+          <div class="phone-hero">
+            <h3 id="p-name">Sunset Loft Downtown</h3>
+            <p id="p-time">Check-in 3:00 PM · Check-out 11:00 AM</p>
+          </div>
+          <div class="phone-body">
+            <div class="p-box"><strong>Wi-Fi Access</strong><span id="p-wifi">SunsetLoft_5G / welcome2026</span></div>
+            <div class="p-box"><strong>Check-in Access</strong><span id="p-door"></span></div>
+            <div class="p-box"><strong>Rules & Local Picks</strong><span id="p-rules"></span></div>
+            <div style="text-align:center;font-size:0.75rem;color:#94a3b8;">Powered by OpenPick HostKit</div>
+          </div>
+        </div>
+      </div>
+
+      <section class="upsell">
+        <div>
+          <span class="badge">PRO HOST KIT · $34 ONE-TIME</span>
+          <h2 style="margin:8px 0 4px;">Airbnb Host Pro Pack (3 Themes + Printable QR Wi-Fi Poster + Multi-Property Manager)</h2>
+          <p style="margin:0;color:var(--muted);font-size:0.9rem;">
+            Zero monthly subscriptions. Includes Luxury Minimal, Coastal Warm, and Modern Dark HTML guidebook templates, printable A4 QR check-in sheet, and ROI spreadsheet calculator.
+          </p>
+        </div>
+        <a id="pro-cta" href="https://2829597162198.gumroad.com/" target="_blank" rel="noopener noreferrer" class="btn">
+          Get Pro Host Kit · $34 →
+        </a>
+      </section>
+    </div>
+
+    <script>
+      const $ = (id) => document.getElementById(id);
+      function syncGuide() {
+        $('p-name').textContent = $('g-name').value || 'Your Property';
+        $('p-time').textContent = $('g-time').value;
+        $('p-wifi').textContent = `${$('g-wifi').value} / ${$('g-pass').value}`;
+        $('p-door').textContent = $('g-door').value;
+        $('p-rules').textContent = $('g-rules').value;
+      }
+      function syncRoi() {
+        const rate = Number($('r-rate').value) || 0;
+        const occ = Math.min(100, Math.max(0, Number($('r-occ').value) || 0)) / 100;
+        const rent = Number($('r-rent').value) || 0;
+        const util = Number($('r-util').value) || 0;
+        const gross = Math.round(rate * 30 * occ);
+        const fee = Math.round(gross * 0.03);
+        const net = gross - fee - rent - util;
+        $('o-gross').textContent = `$${gross.toLocaleString()}`;
+        $('o-fee').textContent = `-$${fee.toLocaleString()}`;
+        $('o-net').textContent = `${net >= 0 ? '$' : '-$'}${Math.abs(net).toLocaleString()}`;
+        $('o-net').style.color = net >= 0 ? '#22c55e' : '#ef4444';
+      }
+      ['g-name', 'g-time', 'g-wifi', 'g-pass', 'g-door', 'g-rules'].forEach((id) => $(id).addEventListener('input', syncGuide));
+      ['r-rate', 'r-occ', 'r-rent', 'r-util'].forEach((id) => $(id).addEventListener('input', syncRoi));
+      syncGuide();
+      syncRoi();
+
+      $('dl-sample').addEventListener('click', () => {
+        const html = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${$('g-name').value} Welcome Guide</title><style>body{margin:0;font-family:sans-serif;background:#f8fafc;color:#0f172a}.top{background:#f43f5e;color:#fff;padding:24px 18px}.box{background:#fff;margin:14px;padding:16px;border-radius:12px;border:1px solid #e2e8f0}h1{margin:0 0 6px}strong{display:block;font-size:12px;color:#64748b;margin-bottom:4px}</style></head><body><div class="top"><h1>${$('g-name').value}</h1><div>${$('g-time').value}</div></div><div class="box"><strong>WI-FI</strong>${$('g-wifi').value} / ${$('g-pass').value}</div><div class="box"><strong>CHECK-IN</strong>${$('g-door').value}</div><div class="box"><strong>HOUSE RULES & LOCAL PICKS</strong>${$('g-rules').value}</div><script>(function(){if(navigator.sendBeacon){navigator.sendBeacon('https://openpick.kr/api/track/click',new Blob([JSON.stringify({target_type:'tools_pv',label:'tools:pv',path:location.pathname})],{type:'text/plain'}));}document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a)return;var h=a.href||'',t=h.indexOf('coupang.com')!==-1?'coupang':h.indexOf('gumroad.com')!==-1?'gumroad':h.indexOf('vultr.com')!==-1?'vultr':'';if(!t||!navigator.sendBeacon)return;navigator.sendBeacon('https://openpick.kr/api/track/click',new Blob([JSON.stringify({target_type:t,label:'tools:'+(a.textContent||'').trim().slice(0,40),path:location.pathname})],{type:'text/plain'}));});})();</script></body></html>`;
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+        a.download = 'guest-welcome-guide.html';
+        a.click();
+      });
+    </script>
+  </body>
+</html>
