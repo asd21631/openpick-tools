@@ -18,6 +18,7 @@ export const GET: APIRoute = ({ site }) => {
     `${base}/cost/compare/netlify-vs-railway/`,
     `${base}/overlay/`,
     `${base}/soundboard/`,
+    `${base}/sudoku/`,
     `${base}/report/`,
   ];
 

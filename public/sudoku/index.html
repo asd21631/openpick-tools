@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <title>OpenPick Daily Sudoku — 무료 데일리 스도쿠 게임</title>
+    <meta
+      name="description"
+      content="매일 새로 열리는 무료 데일리 스도쿠! 쉬움·보통·어려움 난이도, 메모 모드, 힌트, 클리어 기록까지 설치 없이 바로 플레이하세요."
+    />
+    <meta name="google-adsense-account" content="ca-pub-5292655524983549" />
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5292655524983549"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+      :root {
+        --bg: #0b0f17;
+        --surface: #131a26;
+        --surface-2: #1c2638;
+        --border: #2a3750;
+        --border-strong: #64748b;
+        --text: #eef2f8;
+        --muted: #94a3b8;
+        --accent: #4f8cff;
+        --ok: #22c55e;
+        --err: #ef4444;
+      }
+      * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+      }
+      .wrap { max-width: 520px; margin: 0 auto; padding: 14px 14px 40px; }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 14px;
+      }
+      a { color: inherit; text-decoration: none; }
+      .brand { font-weight: 800; font-size: 1.08rem; }
+      .brand span { color: var(--accent); }
+      .nav-link { font-size: 0.85rem; color: var(--muted); }
+      .modes {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 12px;
+        overflow-x: auto;
+      }
+      .mode-btn {
+        flex: 1;
+        padding: 8px 6px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--muted);
+        font-weight: 700;
+        font-size: 0.82rem;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .mode-btn.active {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+      .stats {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.85rem;
+        color: var(--muted);
+        margin-bottom: 10px;
+        padding: 0 2px;
+      }
+      .stats strong { color: var(--text); }
+      .board {
+        display: grid;
+        grid-template-columns: repeat(9, 1fr);
+        border: 2px solid var(--border-strong);
+        border-radius: 10px;
+        overflow: hidden;
+        background: var(--surface);
+        aspect-ratio: 1 / 1;
+      }
+      .cell {
+        border: 1px solid rgba(42, 55, 80, 0.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: clamp(1.1rem, 4.8vw, 1.55rem);
+        font-weight: 700;
+        cursor: pointer;
+        position: relative;
+        background: transparent;
+        color: #93c5fd;
+      }
+      .cell.fixed { color: var(--text); }
+      .cell.peer { background: rgba(79, 140, 255, 0.08); }
+      .cell.same { background: rgba(79, 140, 255, 0.22); }
+      .cell.selected { background: rgba(79, 140, 255, 0.38); }
+      .cell.wrong { color: var(--err); background: rgba(239, 68, 68, 0.16); }
+      .cell.br { border-right: 2px solid var(--border-strong); }
+      .cell.bb { border-bottom: 2px solid var(--border-strong); }
+      .notes {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        width: 100%;
+        height: 100%;
+        padding: 2px;
+        font-size: clamp(0.5rem, 1.8vw, 0.65rem);
+        color: var(--muted);
+        font-weight: 600;
+        align-items: center;
+        justify-items: center;
+      }
+      .tools {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin: 12px 0;
+      }
+      .tool-btn {
+        padding: 9px 6px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .tool-btn.on { border-color: var(--accent); background: rgba(79, 140, 255, 0.2); }
+      .numpad {
+        display: grid;
+        grid-template-columns: repeat(9, 1fr);
+        gap: 6px;
+      }
+      .num-btn {
+        padding: 12px 0;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface-2);
+        color: var(--text);
+        font-size: 1.15rem;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .num-btn:active { transform: scale(0.94); background: var(--accent); }
+      .banner {
+        margin-top: 14px;
+        padding: 14px;
+        border-radius: 12px;
+        background: rgba(34, 197, 94, 0.14);
+        border: 1px solid rgba(34, 197, 94, 0.4);
+        color: #86efac;
+        text-align: center;
+        font-weight: 700;
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a href="/ko/" class="brand">OpenPick <span>Sudoku</span></a>
+        <a href="/ko/" class="nav-link">전체 도구 →</a>
+      </header>
+
+      <div class="modes" id="modes">
+        <button class="mode-btn active" data-mode="daily">오늘의 스도쿠</button>
+        <button class="mode-btn" data-mode="easy">쉬움</button>
+        <button class="mode-btn" data-mode="medium">보통</button>
+        <button class="mode-btn" data-mode="hard">어려움</button>
+      </div>
+
+      <div class="stats">
+        <span>실수: <strong id="mistakes">0 / 3</strong></span>
+        <span>연속 클리어: <strong id="streak">0일</strong></span>
+        <span>시간: <strong id="timer">00:00</strong></span>
+      </div>
+
+      <div class="board" id="board"></div>
+
+      <div class="tools">
+        <button class="tool-btn" id="undo-btn">되돌리기</button>
+        <button class="tool-btn" id="erase-btn">지우기</button>
+        <button class="tool-btn" id="note-btn">메모 OFF</button>
+        <button class="tool-btn" id="hint-btn">힌트</button>
+      </div>
+
+      <div class="numpad" id="numpad"></div>
+      <div class="banner" id="win-banner"></div>
+    </div>
+
+    <script>
+      const boardEl = document.getElementById('board');
+      const numpadEl = document.getElementById('numpad');
+      const mistakesEl = document.getElementById('mistakes');
+      const timerEl = document.getElementById('timer');
+      const streakEl = document.getElementById('streak');
+      const noteBtn = document.getElementById('note-btn');
+      const winBanner = document.getElementById('win-banner');
+
+      let mode = 'daily';
+      let solution = [];
+      let puzzle = [];
+      let grid = [];
+      let notes = [];
+      let selected = -1;
+      let noteMode = false;
+      let mistakes = 0;
+      let seconds = 0;
+      let timerId = null;
+      let history = [];
+
+      function mulberry32(a) {
+        return function () {
+          let t = (a += 0x6d2b79f5);
+          t = Math.imul(t ^ (t >>> 15), t | 1);
+          t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function dateSeed() {
+        const s = new Date().toISOString().slice(0, 10);
+        let h = 2166136261;
+        for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+        return h >>> 0;
+      }
+
+      function generateSolved(rng) {
+        const b = Array(81).fill(0);
+        const shuffle = (arr) => {
+          for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(rng() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+          }
+          return arr;
+        };
+        function ok(idx, num) {
+          const r = Math.floor(idx / 9), c = idx % 9;
+          const br = Math.floor(r / 3) * 3, bc = Math.floor(c / 3) * 3;
+          for (let i = 0; i < 9; i++) {
+            if (b[r * 9 + i] === num || b[i * 9 + c] === num) return false;
+            if (b[(br + Math.floor(i / 3)) * 9 + (bc + (i % 3))] === num) return false;
+          }
+          return true;
+        }
+        function solve(idx) {
+          if (idx === 81) return true;
+          for (const n of shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9])) {
+            if (ok(idx, n)) {
+              b[idx] = n;
+              if (solve(idx + 1)) return true;
+              b[idx] = 0;
+            }
+          }
+          return false;
+        }
+        solve(0);
+        return b;
+      }
+
+      function startNewGame(nextMode) {
+        mode = nextMode;
+        const seed = mode === 'daily' ? dateSeed() : (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0;
+        const rng = mulberry32(seed);
+        solution = generateSolved(rng);
+        puzzle = [...solution];
+
+        const blanks = mode === 'easy' ? 34 : mode === 'hard' ? 52 : 44;
+        const indices = Array.from({ length: 81 }, (_, i) => i);
+        for (let i = indices.length - 1; i > 0; i--) {
+          const j = Math.floor(rng() * (i + 1));
+          [indices[i], indices[j]] = [indices[j], indices[i]];
+        }
+        for (let i = 0; i < blanks; i++) puzzle[indices[i]] = 0;
+
+        grid = [...puzzle];
+        notes = Array.from({ length: 81 }, () => new Set());
+        selected = -1;
+        mistakes = 0;
+        seconds = 0;
+        history = [];
+        winBanner.style.display = 'none';
+        mistakesEl.textContent = '0 / 3';
+        clearInterval(timerId);
+        timerId = setInterval(() => {
+          seconds++;
+          const m = String(Math.floor(seconds / 60)).padStart(2, '0');
+          const s = String(seconds % 60).padStart(2, '0');
+          timerEl.textContent = `${m}:${s}`;
+        }, 1000);
+        streakEl.textContent = `${Number(localStorage.getItem('openpick_sudoku_streak') || 0)}일`;
+        render();
+      }
+
+      function render() {
+        boardEl.innerHTML = '';
+        const selR = selected >= 0 ? Math.floor(selected / 9) : -1;
+        const selC = selected >= 0 ? selected % 9 : -1;
+        const selVal = selected >= 0 ? grid[selected] : 0;
+
+        for (let i = 0; i < 81; i++) {
+          const r = Math.floor(i / 9), c = i % 9;
+          const cell = document.createElement('div');
+          cell.className = 'cell';
+          if (c === 2 || c === 5) cell.classList.add('br');
+          if (r === 2 || r === 5) cell.classList.add('bb');
+          if (puzzle[i] !== 0) cell.classList.add('fixed');
+          if (selected === i) cell.classList.add('selected');
+          else if (selVal && grid[i] === selVal) cell.classList.add('same');
+          else if (selected >= 0 && (r === selR || c === selC || (Math.floor(r / 3) === Math.floor(selR / 3) && Math.floor(c / 3) === Math.floor(selC / 3)))) {
+            cell.classList.add('peer');
+          }
+          if (grid[i] !== 0 && grid[i] !== solution[i]) cell.classList.add('wrong');
+
+          if (grid[i] !== 0) {
+            cell.textContent = String(grid[i]);
+          } else if (notes[i].size > 0) {
+            const nEl = document.createElement('div');
+            nEl.className = 'notes';
+            for (let n = 1; n <= 9; n++) {
+              const s = document.createElement('span');
+              s.textContent = notes[i].has(n) ? String(n) : '';
+              nEl.appendChild(s);
+            }
+            cell.appendChild(nEl);
+          }
+
+          cell.addEventListener('click', () => {
+            selected = i;
+            render();
+          });
+          boardEl.appendChild(cell);
+        }
+      }
+
+      function placeNumber(num) {
+        if (selected < 0 || puzzle[selected] !== 0) return;
+        if (noteMode) {
+          if (notes[selected].has(num)) notes[selected].delete(num);
+          else notes[selected].add(num);
+          render();
+          return;
+        }
+        history.push({ idx: selected, prev: grid[selected] });
+        grid[selected] = num;
+        notes[selected].clear();
+        if (num !== 0 && num !== solution[selected]) {
+          mistakes++;
+          mistakesEl.textContent = `${mistakes} / 3`;
+        }
+        render();
+        checkWin();
+      }
+
+      function checkWin() {
+        if (grid.every((v, i) => v === solution[i])) {
+          clearInterval(timerId);
+          const streak = Number(localStorage.getItem('openpick_sudoku_streak') || 0) + 1;
+          localStorage.setItem('openpick_sudoku_streak', String(streak));
+          streakEl.textContent = `${streak}일`;
+          winBanner.textContent = `🎉 클리어! 기록: ${timerEl.textContent} (실수 ${mistakes}회)`;
+          winBanner.style.display = 'block';
+        }
+      }
+
+      for (let n = 1; n <= 9; n++) {
+        const b = document.createElement('button');
+        b.className = 'num-btn';
+        b.textContent = String(n);
+        b.addEventListener('click', () => placeNumber(n));
+        numpadEl.appendChild(b);
+      }
+
+      document.getElementById('undo-btn').addEventListener('click', () => {
+        const last = history.pop();
+        if (last) {
+          grid[last.idx] = last.prev;
+          render();
+        }
+      });
+      document.getElementById('erase-btn').addEventListener('click', () => placeNumber(0));
+      noteBtn.addEventListener('click', () => {
+        noteMode = !noteMode;
+        noteBtn.classList.toggle('on', noteMode);
+        noteBtn.textContent = noteMode ? '메모 ON' : '메모 OFF';
+      });
+      document.getElementById('hint-btn').addEventListener('click', () => {
+        if (selected < 0 || puzzle[selected] !== 0) return;
+        grid[selected] = solution[selected];
+        notes[selected].clear();
+        render();
+        checkWin();
+      });
+
+      document.querySelectorAll('.mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.mode-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          startNewGame(btn.dataset.mode);
+        });
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key >= '1' && e.key <= '9') placeNumber(Number(e.key));
+        if (e.key === 'Backspace' || e.key === 'Delete') placeNumber(0);
+      });
+
+      startNewGame('daily');
+    </script>
+  </body>
+</html>
