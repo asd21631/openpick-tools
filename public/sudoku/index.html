@@ -429,5 +429,5 @@
 
       startNewGame('daily');
     </script>
-  </body>
+  <script>if(navigator.sendBeacon){navigator.sendBeacon('https://openpick.kr/api/track/click',new Blob([JSON.stringify({target_type:'tools_pv',label:'tools:pv',path:location.pathname})],{type:'text/plain'}));}</script></body>
 </html>

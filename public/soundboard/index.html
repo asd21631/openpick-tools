@@ -261,5 +261,5 @@
         if (fn) fn();
       });
     </script>
-  <script>document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a)return;var h=a.href||'',t=h.indexOf('coupang.com')!==-1?'coupang':h.indexOf('gumroad.com')!==-1?'gumroad':h.indexOf('vultr.com')!==-1?'vultr':'';if(!t||!navigator.sendBeacon)return;navigator.sendBeacon('https://openpick.kr/api/track/click',new Blob([JSON.stringify({target_type:t,label:'tools:'+(a.textContent||'').trim().slice(0,40),path:location.pathname})],{type:'text/plain'}));});</script></body>
+  <script>document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a)return;var h=a.href||'',t=h.indexOf('coupang.com')!==-1?'coupang':h.indexOf('gumroad.com')!==-1?'gumroad':h.indexOf('vultr.com')!==-1?'vultr':'';if(!t||!navigator.sendBeacon)return;navigator.sendBeacon('https://openpick.kr/api/track/click',new Blob([JSON.stringify({target_type:t,label:'tools:'+(a.textContent||'').trim().slice(0,40),path:location.pathname})],{type:'text/plain'}));});</script><script>if(navigator.sendBeacon){navigator.sendBeacon('https://openpick.kr/api/track/click',new Blob([JSON.stringify({target_type:'tools_pv',label:'tools:pv',path:location.pathname})],{type:'text/plain'}));}</script></body>
 </html>
