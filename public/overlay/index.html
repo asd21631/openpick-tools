@@ -20,7 +20,7 @@
 </aside></section>
 <div class=row id=shop><div><small>PREMIUM · ONE-TIME PURCHASE</small><h2>Night Drive / Full pack　$12</h2><p>All five scenes, editable source files and an offline customizer.</p></div><div class=row><button id=gum>Gumroad · $12</button><button id=lemon>Lemon Squeezy · $12</button></div><div id=notice role=status></div></div>
 <script>
-const checkout={gum:'',lemon:''}
+const checkout={gum:'https://2829597162198.gumroad.com/l/tvqrv',lemon:''}
 const $=s=>document.querySelector(s)
 for(const id of Object.keys(checkout)) $('#'+id).onclick=()=>{
  if(checkout[id]) location.assign(checkout[id])
