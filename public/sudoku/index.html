@@ -171,7 +171,10 @@
     <div class="wrap">
       <header>
         <a href="/ko/" class="brand">OpenPick <span>Sudoku</span></a>
-        <a href="/ko/" class="nav-link">전체 도구 →</a>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <button type="button" id="new-game-btn" class="tool-btn" style="padding:5px 10px;">새 판</button>
+          <a href="/ko/" class="nav-link">전체 도구 →</a>
+        </div>
       </header>
 
       <div class="modes" id="modes">
@@ -370,8 +373,11 @@
           const streak = Number(localStorage.getItem('openpick_sudoku_streak') || 0) + 1;
           localStorage.setItem('openpick_sudoku_streak', String(streak));
           streakEl.textContent = `${streak}일`;
-          winBanner.textContent = `🎉 클리어! 기록: ${timerEl.textContent} (실수 ${mistakes}회)`;
+          winBanner.innerHTML = `<div>🎉 클리어! 기록: ${timerEl.textContent} (실수 ${mistakes}회)</div><button type="button" id="next-puzzle-btn" class="mode-btn active" style="margin-top:10px;padding:9px 18px;">다음 판 시작 →</button>`;
           winBanner.style.display = 'block';
+          document.getElementById('next-puzzle-btn').addEventListener('click', () => {
+            startNewGame(mode === 'daily' ? 'medium' : mode);
+          });
         }
       }
 
@@ -382,6 +388,10 @@
         b.addEventListener('click', () => placeNumber(n));
         numpadEl.appendChild(b);
       }
+
+      document.getElementById('new-game-btn').addEventListener('click', () => {
+        startNewGame(mode === 'daily' ? 'medium' : mode);
+      });
 
       document.getElementById('undo-btn').addEventListener('click', () => {
         const last = history.pop();
