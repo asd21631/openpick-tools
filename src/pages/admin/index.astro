@@ -109,6 +109,7 @@ import '../../styles/global.css';
           <button type="button" id="save-rec-btn" class="btn">기록 저장</button>
         </div>
         <div id="rec-summary" class="result-meta" style="margin-top: 14px; font-size: 0.95rem;"></div>
+        <div id="rec-chart" style="margin-top: 16px;"></div>
         <div id="rec-list" class="results"></div>
       </section>
     </main>
@@ -167,6 +168,7 @@ import '../../styles/global.css';
       const coupangEl = document.getElementById('rec-coupang') as HTMLInputElement;
       const saveBtn = document.getElementById('save-rec-btn') as HTMLButtonElement;
       const summaryEl = document.getElementById('rec-summary') as HTMLElement;
+      const chartEl = document.getElementById('rec-chart') as HTMLElement;
       const listEl = document.getElementById('rec-list') as HTMLElement;
 
       monthEl.value = new Date().toISOString().slice(0, 7);
@@ -194,6 +196,53 @@ import '../../styles/global.css';
         const totalVisits = recs.reduce((s, r) => s + r.visits, 0);
 
         summaryEl.innerHTML = `누적 방문자: <strong style="color:var(--text)">${totalVisits.toLocaleString()}명</strong> · 누적 달러: <strong style="color:var(--ok)">$${totalUsd.toFixed(2)}</strong> · 누적 원화: <strong style="color:var(--ok)">${totalKrw.toLocaleString()}원</strong>`;
+
+        const chronological = [...recs].reverse().slice(-6);
+        if (chronological.length === 0) {
+          chartEl.innerHTML =
+            '<div class="result-meta">월별 기록을 1개 이상 저장하면 수익·방문자 그래프가 여기에 표시됩니다.</div>';
+        } else {
+          const maxVisits = Math.max(1, ...chronological.map((r) => r.visits));
+          const maxKrwEq = Math.max(
+            1,
+            ...chronological.map((r) => (r.adsense + r.gumroad) * 1400 + r.coupang),
+          );
+          chartEl.innerHTML = `
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;">
+              <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:14px;">
+                <div style="font-size:0.85rem;font-weight:700;margin-bottom:10px;color:#93c5fd;">월별 추정 총수익 (원화 환산, $1=1,400원)</div>
+                <div style="display:flex;align-items:flex-end;gap:10px;height:130px;padding-top:10px;">
+                  ${chronological
+                    .map((r) => {
+                      const val = Math.round((r.adsense + r.gumroad) * 1400 + r.coupang);
+                      const pct = Math.max(6, Math.round((val / maxKrwEq) * 100));
+                      return `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end;">
+                        <span style="font-size:0.7rem;color:var(--muted);">${val >= 10000 ? `${(val / 10000).toFixed(1)}만` : val.toLocaleString()}</span>
+                        <div style="width:100%;max-width:36px;height:${pct}%;background:linear-gradient(180deg,#22c55e,#15803d);border-radius:6px 6px 0 0;"></div>
+                        <span style="font-size:0.72rem;color:var(--muted);">${r.month.slice(5)}월</span>
+                      </div>`;
+                    })
+                    .join('')}
+                </div>
+              </div>
+              <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:14px;">
+                <div style="font-size:0.85rem;font-weight:700;margin-bottom:10px;color:#93c5fd;">월별 방문자 수</div>
+                <div style="display:flex;align-items:flex-end;gap:10px;height:130px;padding-top:10px;">
+                  ${chronological
+                    .map((r) => {
+                      const pct = Math.max(6, Math.round((r.visits / maxVisits) * 100));
+                      return `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end;">
+                        <span style="font-size:0.7rem;color:var(--muted);">${r.visits.toLocaleString()}</span>
+                        <div style="width:100%;max-width:36px;height:${pct}%;background:linear-gradient(180deg,#4f8cff,#2563eb);border-radius:6px 6px 0 0;"></div>
+                        <span style="font-size:0.72rem;color:var(--muted);">${r.month.slice(5)}월</span>
+                      </div>`;
+                    })
+                    .join('')}
+                </div>
+              </div>
+            </div>
+          `;
+        }
 
         listEl.innerHTML = recs
           .map(
