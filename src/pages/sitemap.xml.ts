@@ -14,6 +14,7 @@ export const GET: APIRoute = ({ site }) => {
     `${base}/cost/compare/openai-vs-claude/`,
     `${base}/cost/compare/netlify-vs-railway/`,
     `${base}/overlay/`,
+    `${base}/soundboard/`,
     `${base}/report/`,
   ];
 
