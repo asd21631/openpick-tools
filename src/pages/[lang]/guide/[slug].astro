@@ -17,6 +17,7 @@ export function getStaticPaths() {
 const lang = Astro.params.lang as Locale;
 const { guide } = Astro.props as { guide: GuideArticle };
 const isKo = lang === 'ko';
+const relatedGuides = GUIDES.filter((g) => g.slug !== guide.slug).slice(0, 3);
 ---
 
 <BaseLayout
@@ -57,4 +58,25 @@ const isKo = lang === 'ko';
   </article>
 
   <CoupangBanner lang={lang} />
+
+  {
+    relatedGuides.length > 0 && (
+      <section style="margin-top: 32px;">
+        <h2 style="font-size: 1.1rem; margin: 0 0 12px;">
+          {isKo ? '관련 가이드 더 보기' : 'Related Guides'}
+        </h2>
+        <div class="grid">
+          {relatedGuides.map((rg) => (
+            <a href={`/${lang}/guide/${rg.slug}/`} class="tool-card">
+              <span class="badge" style="margin-bottom: 4px;">
+                {rg.category[lang]}
+              </span>
+              <h3>{rg.title[lang]}</h3>
+              <p>{rg.description[lang]}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    )
+  }
 </BaseLayout>

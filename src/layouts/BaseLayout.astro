@@ -63,5 +63,23 @@ const koUrl = `${base}/ko/${pathWithoutLang}`.replace(/([^:])\/+/g, '$1/');
         }
       </div>
     </footer>
+    <script is:inline>
+      document.addEventListener('click', function (e) {
+        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a) return;
+        var href = a.href || '';
+        var type = '';
+        if (href.indexOf('coupang.com') !== -1) type = 'coupang';
+        else if (href.indexOf('gumroad.com') !== -1) type = 'gumroad';
+        else if (href.indexOf('vultr.com') !== -1) type = 'vultr';
+        if (!type || !navigator.sendBeacon) return;
+        var payload = JSON.stringify({
+          target_type: type,
+          label: 'tools:' + (a.textContent || '').trim().slice(0, 40),
+          path: location.pathname,
+        });
+        navigator.sendBeacon('https://openpick.kr/api/track/click', new Blob([payload], { type: 'text/plain' }));
+      });
+    </script>
   </body>
 </html>
