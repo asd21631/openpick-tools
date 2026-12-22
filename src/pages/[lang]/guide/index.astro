@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import CoupangBanner from '../../../components/CoupangBanner.astro';
+import { GUIDES } from '../../../data/guides';
+import type { Locale } from '../../../data/presets';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'ko' } }];
+}
+
+const lang = Astro.params.lang as Locale;
+const isKo = lang === 'ko';
+---
+
+<BaseLayout
+  lang={lang}
+  pathWithoutLang="guide/"
+  title={isKo ? 'OpenPick 실전 가이드 — 파일 변환 · 방송 · AI 비용' : 'OpenPick Guides — File Tools, OBS & Cloud Costs'}
+  description={
+    isKo
+      ? '이미지 용량 압축, 증명사진 규격, OBS 오버레이 세팅, AI·클라우드 비용 절약 실전 가이드 모음.'
+      : 'Practical guides on image compression, OBS browser source overlays, and estimating AI & cloud hosting costs.'
+  }
+>
+  <section class="hero" style="margin-bottom: 24px;">
+    <span class="badge">{isKo ? '실전 가이드' : 'Practical Guides'}</span>
+    <h1>{isKo ? 'OpenPick 활용 가이드' : 'OpenPick Practical Guides'}</h1>
+    <p class="subtitle">
+      {isKo ? '검색으로 자주 찾는 파일 변환·방송 세팅·AI 비용 절약 노하우를 정리합니다.' : 'Actionable tutorials for local file workflows, streaming setups, and cloud cost control.'}
+    </p>
+  </section>
+
+  <div class="grid">
+    {
+      GUIDES.map((g) => (
+        <a href={`/${lang}/guide/${g.slug}/`} class="tool-card">
+          <span class="badge" style="margin-bottom: 4px;">
+            {g.category[lang]}
+          </span>
+          <h3>{g.title[lang]}</h3>
+          <p>{g.description[lang]}</p>
+          <span style="font-size:0.78rem;color:var(--muted);margin-top:auto;">{g.publishedAt}</span>
+        </a>
+      ))
+    }
+  </div>
+
+  <CoupangBanner lang={lang} />
+</BaseLayout>

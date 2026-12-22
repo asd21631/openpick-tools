@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { TOOL_PRESETS, type Locale } from '../data/presets';
+import { GUIDES } from '../data/guides';
 
 export const GET: APIRoute = ({ site }) => {
   const base = (site?.toString() ?? 'https://example.com').replace(/\/$/, '');
@@ -7,7 +8,9 @@ export const GET: APIRoute = ({ site }) => {
 
   const urls: string[] = [
     ...locales.map((l) => `${base}/${l}/`),
+    ...locales.map((l) => `${base}/${l}/guide/`),
     ...locales.flatMap((l) => TOOL_PRESETS.map((p) => `${base}/${l}/${p.slug}/`)),
+    ...locales.flatMap((l) => GUIDES.map((g) => `${base}/${l}/guide/${g.slug}/`)),
     `${base}/cost/`,
     `${base}/cost/compare/cloudflare-vs-vercel/`,
     `${base}/cost/compare/openai-vs-gemini/`,

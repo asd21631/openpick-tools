@@ -42,6 +42,7 @@ const koUrl = `${base}/ko/${pathWithoutLang}`.replace(/([^:])\/+/g, '$1/');
         <a href={homeHref} class="brand">OpenPick</a>
         <nav class="nav-links">
           <a href={homeHref}>{lang === 'ko' ? '전체 도구' : 'All Tools'}</a>
+          <a href={`/${lang}/guide/`}>{lang === 'ko' ? '가이드' : 'Guides'}</a>
           <a href={otherHref} class="lang-pill">
             {lang === 'ko' ? 'English' : '한국어'}
           </a>
