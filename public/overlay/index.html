@@ -1,12 +1,13 @@
 <!doctype html>
 <html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>Night Drive — OBS overlays</title>
+<title>Free OBS Pomodoro Timer &amp; Study Stream Overlays | OpenPick</title>
+<meta name="description" content="Customize a free OBS countdown or Pomodoro timer, then preview five matching scenes in three downloadable themes for study, coding and gaming streams.">
 <style>
 *{box-sizing:border-box}body{margin:auto;padding:2rem 5%;max-width:1450px;background:#0a0a15;color:white;font:16px/1.5 Arial,sans-serif}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #343246;padding-bottom:20px}strong{font:italic 900 22px Arial;letter-spacing:-1px}b,small{color:#ff81aa}small{font:bold 12px monospace;letter-spacing:.13em}h1{font-size:clamp(36px,5vw,72px);line-height:1;letter-spacing:-.055em;margin:40px 0 12px}p,label{color:#b9b7d0}button,input,a{font:inherit;border:1px solid #38364d;border-radius:9px;padding:10px 15px;background:#191928;color:white}button,a{cursor:pointer;text-decoration:none;font-weight:bold}button:hover,a:hover,[aria-pressed=true]{border-color:#ff81aa;color:#ff99ba}.primary,.primary:hover{background:#ff81aa;color:#170d20;border:0}nav{justify-content:start;margin:28px 0 16px}section{display:grid;grid-template-columns:1fr 320px;gap:22px}article{min-width:0}aside,#shop{background:#121220;border:1px solid #313046;border-radius:16px;padding:22px}label{display:block;margin:12px 0;font-size:14px}input,aside button{width:100%;margin-top:5px;height:44px}input[type=color]{padding:4px}#screen{aspect-ratio:16/9;overflow:hidden;border-radius:14px;background:repeating-conic-gradient(#313142 0 25%,#232337 0 50%) 0/32px 32px}iframe{border:0;transform-origin:0 0}#shop{margin-top:28px}h2{margin:0}#shop p{margin:5px 0}#status{font-size:14px;color:#ffb3c6} @media(max-width:850px){section{grid-template-columns:1fr}button{font-size:14px;padding:9px}}
 </style>
-<header><strong><b>///</b> NIGHT DRIVE</strong><a href="#shop">Full pack · $12</a></header>
+<header><strong><b>///</b> NIGHT DRIVE</strong><a href="#shop">Browse themes ↓</a></header>
 <h1>Set the mood <b>for your stream.</b></h1>
-<p>Five animated OBS scenes in 1080p. Try Starting Soon free, or preview the entire collection.</p>
+<p>Use Night Drive free in OBS, or <a class="inline" href="#shop">preview three downloadable themes</a> for your stream.</p>
 <nav></nav>
 <section><article><div id=screen><iframe width=1920 height=1080 title="Live OBS preview"></iframe></div>
 <p>In OBS, add a Browser Source, paste the URL and set 1920 × 1080. Refresh the source to restart the timer.</p></article>
@@ -18,22 +19,65 @@
 <label>Social handle<input id=handle maxlength=32 value="@yourchannel"></label>
 <button class=primary id=copy>Copy OBS URL</button><input aria-label="OBS URL" readonly id=url><div role=status id=status></div>
 </aside></section>
-<div class=row id=shop><div><small>PREMIUM · ONE-TIME PURCHASE</small><h2>Night Drive / Full pack　$12</h2><p>All five scenes, editable source files and an offline customizer.</p></div><div class=row><button id=gum class=primary>Buy Night Drive · $12</button><a class=primary href="https://2829597162198.gumroad.com/l/complete-obs-bundle" target="_blank" rel="noopener noreferrer">All 4 Themes Bundle · $29 (Save 40%)</a></div><div id=notice role=status></div></div>
-<div style="margin-top:28px"><small>MORE OBS OVERLAY THEMES</small><h2 style="margin:6px 0 16px">Choose your stream aesthetic · $12 each</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
-<div style="background:#121220;border:1px solid #313046;border-radius:14px;overflow:hidden;display:flex;flex-direction:column"><img src="covers/cozy-lofi-study-cover.png" alt="Cozy Lo-Fi Study" style="width:100%;aspect-ratio:16/9;object-fit:cover"><div style="padding:16px"><h3 style="margin:0 0 6px">Cozy Lo-Fi Study</h3><p style="margin:0 0 12px;font-size:14px">Warm terracotta sunrise theme for study & coworking streams.</p><a class=primary style="display:inline-block" href="https://2829597162198.gumroad.com/l/cozy-lofi-obs" target="_blank" rel="noopener noreferrer">Get on Gumroad · $12</a></div></div>
-<div style="background:#121220;border:1px solid #313046;border-radius:14px;overflow:hidden;display:flex;flex-direction:column"><img src="covers/minimal-clean-dark-cover.png" alt="Minimal Clean Dark" style="width:100%;aspect-ratio:16/9;object-fit:cover"><div style="padding:16px"><h3 style="margin:0 0 6px">Minimal Clean Dark</h3><p style="margin:0 0 12px;font-size:14px">Slate & signal-blue pro layout for live coding & tech talks.</p><a class=primary style="display:inline-block" href="https://2829597162198.gumroad.com/l/minimal-dark-obs" target="_blank" rel="noopener noreferrer">Get on Gumroad · $12</a></div></div>
-<div style="background:#121220;border:1px solid #313046;border-radius:14px;overflow:hidden;display:flex;flex-direction:column"><img src="covers/pastel-gaming-cover.png" alt="Pastel Gaming" style="width:100%;aspect-ratio:16/9;object-fit:cover"><div style="padding:16px"><h3 style="margin:0 0 6px">Pastel Gaming</h3><p style="margin:0 0 12px;font-size:14px">Peach skies & mint clouds for cozy games and VTubers.</p><a class=primary style="display:inline-block" href="https://2829597162198.gumroad.com/l/pastel-gaming-obs" target="_blank" rel="noopener noreferrer">Get on Gumroad · $12</a></div></div>
-</div></div>
+<div id="shop">
+<small>OFFLINE OBS PACKS　 /　 1920 × 1080</small>
+<h2>Five scenes. One matching stream.</h2>
+<p>Choose a theme and inspect each scene before buying. These are still previews of the animated files.</p>
+<div id="packs" class="chooser" aria-label="Theme"></div>
+<div class="feature">
+<div><img id="shot" width="960" height="540" alt="Cozy Lo-Fi Study Pomodoro timer" src="previews/cozy-lofi-study-pomodoro-timer.jpg" loading="lazy">
+<div id="shots" class="chooser" aria-label="Scene preview"></div></div>
+<div class="pitch"><small id="tag">STUDY &amp; COWORKING</small><h3 id="pack">Cozy Lo-Fi Study</h3>
+<p id="blurb">A warm sunrise for study sessions and writing sprints.</p>
+<ul><li>Focus and break timer that repeats</li><li>Starting Soon, BRB, Ending and webcam frame</li><li>Editable titles, colors and timer lengths</li></ul>
+<a class="primary" id="buy" href="https://2829597162198.gumroad.com/l/iahexq?utm_source=openpick&amp;utm_medium=overlay&amp;utm_campaign=study" target="_blank" rel="noopener noreferrer">Get Cozy Lo-Fi Study · $12 ↗</a>
+<p class="fine">One theme per purchase · USD · Gumroad checkout</p>
+<details><summary>How do I use it?</summary>Extract the ZIP, open index.html and customize the scene. Add the scene to OBS as a 1920 × 1080 Browser Source. Keep the folder together on your streaming computer.</details>
+</div></div></div>
+<style>
+.inline{background:none;border:0;padding:0;color:#ffa3bd;text-decoration:underline}
+#shop{scroll-margin-top:16px}#shop h2{margin-top:7px;font-size:clamp(25px,3vw,38px);letter-spacing:-.045em}
+.feature{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(285px,1fr);gap:28px;align-items:center}
+#shot{display:block;width:100%;height:auto;border-radius:12px}
+.chooser{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0}.chooser button{font-size:14px;padding:9px 12px}
+#packs button:before{content:"";display:inline-block;width:10px;height:10px;background:var(--dot);border-radius:50%;margin-right:8px}
+.pitch h3{font-size:28px;letter-spacing:-.04em;margin:4px 0}.pitch ul{padding-left:19px;color:#ddddee;font-size:15px}
+#buy{display:block;text-align:center;padding:14px 10px}.fine,details{font-size:13px;color:#bbbcd5}summary{cursor:pointer;color:white;margin:12px 0}
+@media(max-width:850px){.feature{grid-template-columns:1fr;gap:0}#shop{padding:16px}.chooser button{font-size:13px;padding:7px 9px}}
+</style>
 <script>
-const checkout={gum:'https://2829597162198.gumroad.com/l/tvqrv'}
 const $=s=>document.querySelector(s)
-for(const id of Object.keys(checkout)) $('#'+id).onclick=()=>{
- if(checkout[id]) location.assign(checkout[id])
- else $('#notice').textContent='Checkout is coming soon. Try Starting Soon for free above.'
-}
 const scenes=['starting-soon','pomodoro-timer','brb','ending','webcam-frame']
 const names=['Starting Soon','Pomodoro','BRB','Ending','Webcam']
 const defaults=['Starting Soon','Focus','Be Right Back','Thanks for Watching','LIVE']
+const packs=[
+ ['Cozy Lo-Fi Study','cozy-lofi-study','iahexq','study','STUDY & COWORKING','#ffab68','A warm sunrise for study sessions and writing sprints.'],
+ ['Minimal Clean Dark','minimal-clean-dark','vdskofz','coding','LIVE CODING & TECH','#789fff','Blue rings and a slate grid for code sessions and tech talks.'],
+ ['Pastel Gaming','pastel-gaming','srtuuc','gaming','COZY GAMES & VTUBERS','#9de9d0','Peach skies and mint clouds for game nights and cozy chats.']
+]
+let theme=0,shot=1
+function showPack(){
+ const [title,folder,slug,campaign,tag,,desc]=packs[theme]
+ $('#shot').src='previews/'+folder+'-'+scenes[shot]+'.jpg'
+ $('#shot').alt=title+' — '+names[shot]
+ $('#pack').textContent=title
+ $('#tag').textContent=tag
+ $('#blurb').textContent=desc
+ const buy=$('#buy')
+ buy.href='https://2829597162198.gumroad.com/l/'+slug+'?utm_source=openpick&utm_medium=overlay&utm_campaign='+campaign
+ buy.textContent='Get '+title+' · $12 ↗'
+ buy.dataset.trackLabel='buy-'+campaign+'-'+scenes[shot]
+ for(const [group,index] of [['#packs',theme],['#shots',shot]])
+  Array.from($(group).children).forEach((b,i)=>b.setAttribute('aria-pressed',i===index))
+}
+function choice(parent,label,action){
+ const b=document.createElement('button')
+ b.textContent=label;b.onclick=()=>{action();showPack()}
+ $(parent).append(b);return b
+}
+packs.forEach((p,i)=>choice('#packs',p[0],()=>theme=i).style.setProperty('--dot',p[5]))
+names.forEach((n,i)=>choice('#shots',n,()=>shot=i))
+showPack()
 const frame=$('iframe')
 new ResizeObserver(()=>frame.style.transform='scale('+$('#screen').clientWidth/1920+')').observe($('#screen'))
 let active=0
