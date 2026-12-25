@@ -98,8 +98,9 @@ footer a{color:#1d4ed8;text-decoration:none;font-weight:700}
   <div class="grid" id="grid"></div>
 
   <footer>
+    <div style="margin-bottom:10px;line-height:1.9">테마별 전용 페이지: <a href="theme/cars/">차종·탈것 도안</a> · <a href="theme/dinosaurs/">공룡 도안</a> · <a href="theme/animals/">동물 도안</a> · <a href="theme/architecture/">건축물 도안</a> · <a href="theme/characters/">캐릭터 도안</a> · <a href="theme/space/">우주·행성 도안</a> · <a href="theme/ocean/">바다생물 도안</a> · <a href="theme/food/">귀여운 음식 도안</a> · <a href="theme/nature/">자연·만다라 도안</a> · <a href="theme/fantasy/">판타지·마법 도안</a></div>
     모든 도안은 가정·유치원·학교 교육용 무료 인쇄가 가능합니다. (상업적 재배포 금지)<br>
-    <a href="/ko/">OpenPick 도구 홈 ↗</a> · <a href="/sudoku/">무료 스도쿠 ↗</a> · <a href="/report/">현장 완료 보고서 ↗</a>
+    <a href="rss.xml">Pinterest RSS 피드 ↗</a> · <a href="sitemap.xml">도안 사이트맵 ↗</a> · <a href="/ko/">OpenPick 도구 홈 ↗</a> · <a href="/sudoku/">무료 스도쿠 ↗</a>
   </footer>
 </div>
 
@@ -181,7 +182,7 @@ function render() {
       </div>
       <div class="card-body">
         <div class="badges"><span class="b-age">${ageLbl}</span><span class="b-theme">${thLbl}</span></div>
-        <h2>${title}</h2>
+        <h2><a href="p/${p.id}/" style="color:inherit;text-decoration:none">${title}</a></h2>
         <p>${desc}</p>
         <div class="card-actions">
           <button type="button" class="act-print" data-print="${p.id}">${lang === 'ko' ? 'A4 바로 인쇄' : 'Print A4'}</button>

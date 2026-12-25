@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://tools.openpick.kr/sitemap.xml
+Sitemap: https://tools.openpick.kr/coloring/sitemap.xml
