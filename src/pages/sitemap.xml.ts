@@ -8,6 +8,7 @@ export const GET: APIRoute = ({ site }) => {
 
   const urls: string[] = [
     `${base}/en/obs/study-timer/`,
+    ...locales.map((l) => `${base}/${l}/creator-tools/`),
     ...locales.map((l) => `${base}/${l}/`),
     ...locales.map((l) => `${base}/${l}/guide/`),
     ...locales.flatMap((l) => TOOL_PRESETS.map((p) => `${base}/${l}/${p.slug}/`)),
@@ -21,6 +22,7 @@ export const GET: APIRoute = ({ site }) => {
     `${base}/soundboard/`,
     `${base}/sudoku/`,
     `${base}/report/`,
+    `${base}/bids/`,
     `${base}/cleaning-bid/`,
     `${base}/embroidery-calc/`,
     `${base}/airbnb-guide/`,
