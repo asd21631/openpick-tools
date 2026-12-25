@@ -79,6 +79,18 @@ const defaultCategory = 'compress';
       {isKo ? '다른 OpenPick 서비스' : 'More OpenPick Apps'}
     </h2>
     <div class="grid">
+      <a href={`/${lang}/creator-tools/`} class="tool-card">
+        <span class="badge" style="margin-bottom: 4px;">Creator Tools</span>
+        <h3>{isKo ? '해외 크리에이터 도구 비교' : 'Creator Tool Comparison'}</h3>
+        <p>{isKo ? '영상 편집·녹음·라이브 방송 도구를 목적별로 비교' : 'Compare editing, recording, and live streaming tools by workflow'}</p>
+      </a>
+      {isKo && (
+        <a href="/bids/" class="tool-card">
+          <span class="badge" style="margin-bottom: 4px;">공공 입찰 · 전남 동부</span>
+          <h3>광양·순천·여수 용역·공사 입찰 공고</h3>
+          <p>청소·전기·소방·방역 기초금액과 제출마감을 매일 자동 정리</p>
+        </a>
+      )}
       <a href="/cost/" class="tool-card">
         <span class="badge" style="margin-bottom: 4px;">AI · Cloud</span>
         <h3>{isKo ? 'AI·클라우드 비용 비교기' : 'AI & Cloud Cost Simulator'}</h3>
