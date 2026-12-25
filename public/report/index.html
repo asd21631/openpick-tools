@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>현장보고서 Pro — 시공·청소업체 완료 보고서 PDF 1분 자동 생성</title>
+    <title>현장보고서 Pro — 입주청소·시공 전후 사진 보고서 PDF·카톡 이미지 1분 생성</title>
     <meta
       name="description"
-      content="인테리어, 입주청소, 설비·수리 현장에서 전후 사진과 메모만 넣으면 고객 제출용 A4 완료 보고서 PDF가 1분 만에 완성됩니다."
+      content="입주청소, 에어컨세척, 인테리어, 설비 현장에서 전후 사진만 한꺼번에 올리면 고객 제출용 A4 PDF와 카톡 전송용 비교 이미지가 1분 만에 완성됩니다."
     />
     <meta name="google-adsense-account" content="ca-pub-5292655524983549" />
     <script
@@ -14,8 +14,8 @@
       src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5292655524983549"
       crossorigin="anonymous"
     ></script>
-    <script type="module" crossorigin src="/report/assets/index-CFTSO3Ax.js"></script>
-    <link rel="stylesheet" crossorigin href="/report/assets/index-DbgrX1sj.css">
+    <script type="module" crossorigin src="/report/assets/index-B6RTe_x3.js"></script>
+    <link rel="stylesheet" crossorigin href="/report/assets/index-CnCfqvwK.css">
   </head>
   <body>
     <header class="topbar">
@@ -27,19 +27,19 @@
 
     <main class="wrap">
       <section class="hero">
-        <span class="badge">시공 · 입주청소 · 설비업체 전용</span>
-        <h1>현장에서 사진만 올리면<br />고객 제출용 A4 보고서 PDF 완성</h1>
+        <span class="badge">입주청소 · 에어컨세척 · 시공·설비 전용</span>
+        <h1>사진 30장 카톡으로 하나씩 보내지 마세요<br />전·후 비교 보고서 30초 완성</h1>
         <p class="sub">
-          업체 로고 · 작업 전후 사진 비교 · 특이사항까지 깔끔하게 정리해 카톡으로 바로 보내세요.
+          업체 정보·로고는 자동 기억! 작업 전 사진 쭉, 작업 후 사진 쭉 올리면 A4 PDF와 카톡용 이미지가 한 번에 완성됩니다.
         </p>
       </section>
 
       <div class="card">
-        <h2 class="sec-title">1. 업체 정보 <small>(브라우저에 자동 저장)</small></h2>
+        <h2 class="sec-title">1. 업체 정보 <small>(로고·기본 문구까지 브라우저 자동 저장)</small></h2>
         <div class="grid-2">
           <div class="field">
             <label for="company-name">업체명</label>
-            <input id="company-name" type="text" placeholder="예: 오픈픽 인테리어" />
+            <input id="company-name" type="text" placeholder="예: 오픈픽 입주청소" />
           </div>
           <div class="field">
             <label for="company-phone">담당자 연락처</label>
@@ -50,8 +50,12 @@
             <input id="manager-name" type="text" placeholder="예: 김민수 팀장" />
           </div>
           <div class="field">
-            <label for="company-logo">업체 로고 (선택)</label>
+            <label for="company-logo">업체 로고 (선택 · 자동 저장)</label>
             <input id="company-logo" type="file" accept="image/*" />
+            <div id="logo-preview-wrap" class="logo-preview-wrap" hidden>
+              <img id="logo-preview" alt="저장된 업체 로고" />
+              <button type="button" id="logo-clear-btn" class="mini-danger">로고 삭제</button>
+            </div>
           </div>
         </div>
       </div>
@@ -61,7 +65,7 @@
         <div class="grid-2">
           <div class="field">
             <label for="site-name">현장명 / 주소</label>
-            <input id="site-name" type="text" placeholder="예: 강남구 역삼동 래미안 102동 504호" />
+            <input id="site-name" type="text" placeholder="예: 래미안 102동 504호" />
           </div>
           <div class="field">
             <label for="work-date">작업 일자</label>
@@ -71,14 +75,15 @@
             <label for="work-type">작업 구분</label>
             <select id="work-type">
               <option value="입주청소 완료 보고서">입주청소 완료 보고서</option>
+              <option value="에어컨 분해세척 완료 보고서">에어컨 분해세척 완료 보고서</option>
               <option value="인테리어 시공 완료 보고서">인테리어 시공 완료 보고서</option>
               <option value="설비·수리 작업 완료 보고서">설비·수리 작업 완료 보고서</option>
               <option value="방수·도장 시공 완료 보고서">방수·도장 시공 완료 보고서</option>
             </select>
           </div>
           <div class="field">
-            <label for="work-summary">종합 작업 내용 / 특이사항</label>
-            <input id="work-summary" type="text" placeholder="예: 전체 실리콘 마감 및 주방 후드 분해 세척 완료" />
+            <label for="work-summary">종합 작업 내용 / 특이사항 <small>(자동 저장)</small></label>
+            <input id="work-summary" type="text" placeholder="예: 전 구역 살균 소독 및 주방 후드·창틀 집중 케어 완료" />
           </div>
         </div>
       </div>
@@ -88,59 +93,72 @@
           <h2 class="sec-title" style="margin: 0">3. 구역별 전·후 사진</h2>
           <button type="button" id="add-zone-btn" class="btn-secondary">+ 구역 추가</button>
         </div>
+
+        <div class="preset-bar">
+          <span class="preset-label">빠른 구역 세팅:</span>
+          <button type="button" class="chip-btn" data-preset="cleaning">입주청소 6구역</button>
+          <button type="button" class="chip-btn" data-preset="ac">에어컨세척 4구역</button>
+          <button type="button" class="chip-btn" data-preset="facility">설비·시공 3구역</button>
+        </div>
+
+        <div class="batch-grid">
+          <label class="batch-btn batch-before">
+            <span>① 작업 전(Before) 여러 장</span>
+            <small>청소·시공 전 찍은 사진 한꺼번에 선택</small>
+            <input type="file" multiple accept="image/*" id="batch-before" />
+          </label>
+          <label class="batch-btn batch-after">
+            <span>② 작업 후(After) 여러 장</span>
+            <small>완료 후 찍은 사진 한꺼번에 선택</small>
+            <input type="file" multiple accept="image/*" id="batch-after" />
+          </label>
+        </div>
+
+        <details class="alt-batch">
+          <summary>전·후 사진을 번갈아(전1, 후1, 전2, 후2) 한 번에 올리기</summary>
+          <label class="field" style="margin-top: 8px">
+            <small>선택 순서대로 두 장씩 빈 구역에 자동 배치합니다. 한 페이지당 최대 3구역이 들어갑니다.</small>
+            <input type="file" multiple accept="image/*" id="batch" />
+          </label>
+        </details>
+
         <div id="zones-container" class="zones"></div>
       </div>
 
       <div class="actions">
         <button type="button" id="generate-btn" class="btn-primary">
-          A4 완료 보고서 PDF 생성 및 다운로드
+          보고서 생성하기 (카톡용 이미지 + A4 PDF)
         </button>
-        <span id="status-text" class="status"></span>
-      </div>
+        <span aria-live="polite" id="status-text" class="status"></span>
 
-      <section class="coupang-box" aria-label="쿠팡 파트너스 추천">
-        <div class="coupang-header">
-          <span class="coupang-tag">현장·생활 특가</span>
-          <a
-            href="https://link.coupang.com/a/jGd4XCRJJY"
-            target="_blank"
-            rel="noopener noreferrer sponsored"
-            class="coupang-link"
-          >
-            쿠팡 골드박스 특가 보러가기 →
-          </a>
+        <div id="result-box" class="result-box" hidden>
+          <div class="result-head">
+            <h3>보고서 완성! 바로 고객에게 보내세요</h3>
+            <p id="result-meta" class="sub"></p>
+          </div>
+          <div class="result-btns">
+            <button type="button" id="share-img-btn" class="btn-kakao" hidden>카톡·앱으로 이미지 바로 공유</button>
+            <button type="button" id="download-jpg-btn" class="btn-secondary-lg">카톡용 이미지(JPG) 저장</button>
+            <button type="button" id="download-pdf-btn" class="btn-secondary-lg">A4 PDF 다운로드</button>
+            <button type="button" id="share-pdf-btn" class="btn-secondary-lg" hidden>PDF 바로 공유</button>
+            <button type="button" id="copy-msg-btn" class="btn-secondary-lg">고객 안내 멘트 복사</button>
+          </div>
+          <div id="result-previews" class="result-previews"></div>
         </div>
-        <div class="coupang-banner-wrap">
-          <script src="https://ads-partners.coupang.com/g.js"></script>
-          <script>
-            try {
-              new PartnersCoupang.G({
-                id: 1070558,
-                template: 'carousel',
-                trackingCode: 'AF1651332',
-                width: '100%',
-                height: '140',
-                tsource: '',
-              });
-            } catch (e) {}
-          </script>
-        </div>
-        <p class="coupang-notice">
-          이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
-        </p>
-      </section>
+      </div>
 
       <section id="pricing" class="pricing">
         <div class="price-card featured">
-          <span class="badge">무료 오픈 중</span>
-          <h3>회원가입 없이 100% 무료 사용</h3>
+          <span class="badge">100% 무료 · 서버 저장 없음</span>
+          <h3>회원가입 없이 스마트폰에서 바로 무제한 사용</h3>
           <p class="sub" style="margin-top: 6px">
-            모든 사진과 보고서 PDF는 스마트폰·브라우저 안에서만 처리되며 서버에 저장되지 않습니다.
-            지금 바로 무료로 무제한 보고서를 생성해 보세요.
+            모든 현장 사진과 보고서는 내 폰·브라우저 안에서만 처리되어 외부 서버로 전송되지 않습니다.
+            자주 쓰는 업체명·로고·문구는 다음 현장에서도 바로 불러옵니다.
           </p>
         </div>
       </section>
     </main>
 
-  <script>document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a)return;var h=a.href||'',t=h.indexOf('coupang.com')!==-1?'coupang':h.indexOf('gumroad.com')!==-1?'gumroad':h.indexOf('vultr.com')!==-1?'vultr':'';if(!t||!navigator.sendBeacon)return;navigator.sendBeacon('https://openpick.kr/api/track/click',new Blob([JSON.stringify({target_type:t,label:'tools:'+(a.textContent||'').trim().slice(0,40),path:location.pathname})],{type:'text/plain'}));});</script><script>if(navigator.sendBeacon){navigator.sendBeacon('https://openpick.kr/api/track/click',new Blob([JSON.stringify({target_type:'tools_pv',label:'tools:pv',path:location.pathname})],{type:'text/plain'}));}</script></body>
+    <script src="/openpick-tracking.js" defer></script>
+  </body>
 </html>
