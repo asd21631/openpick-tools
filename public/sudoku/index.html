@@ -201,6 +201,17 @@
 
       <div class="numpad" id="numpad"></div>
       <div class="banner" id="win-banner"></div>
+
+      <div style="margin-top:18px;padding:14px;background:var(--surface);border:1px solid var(--border);border-radius:12px;display:grid;gap:8px;font-size:0.84rem;">
+        <div style="font-weight:800;color:#fde047;">OpenPick 무료 프린트 &amp; 굿즈 추천</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;line-height:1.6;">
+          <a href="/coloring/" style="color:#93c5fd;font-weight:700;">색칠공부 도안 50종 ↗</a> ·
+          <a href="/planners/" style="color:#93c5fd;font-weight:700;">무료 한글 플래너 10종 ↗</a> ·
+          <a href="/biz-tools/" style="color:#93c5fd;font-weight:700;">사업 계산기 10종 ↗</a> ·
+          <a href="/excel-pro/" style="color:#93c5fd;font-weight:700;">엑셀 PRO 25종 ↗</a> ·
+          <a href="https://openpick-art.printify.me/" target="_blank" rel="noopener noreferrer" style="color:#fde047;font-weight:800;">포스터·노트·에코백 스토어 ↗</a>
+        </div>
+      </div>
     </div>
 
     <script>
@@ -429,5 +440,5 @@
 
       startNewGame('daily');
     </script>
-  <script>if(navigator.sendBeacon){navigator.sendBeacon('https://openpick.kr/api/track/click',new Blob([JSON.stringify({target_type:'tools_pv',label:'tools:pv',path:location.pathname})],{type:'text/plain'}));}</script></body>
+  <script src="/openpick-tracking.js" defer></script></body>
 </html>

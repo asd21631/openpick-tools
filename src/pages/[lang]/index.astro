@@ -85,10 +85,36 @@ const defaultCategory = 'compress';
         <p>{isKo ? '영상 편집·녹음·라이브 방송 도구를 목적별로 비교' : 'Compare editing, recording, and live streaming tools by workflow'}</p>
       </a>
       <a href="/coloring/" class="tool-card">
-        <span class="badge" style="margin-bottom: 4px;">Coloring · Free A4 PDF</span>
+        <span class="badge" style="margin-bottom: 4px;">Coloring · 50+ Free A4 PDF</span>
         <h3>{isKo ? '연령별 무료 색칠공부 도안 · PDF 책 만들기' : 'Free Printable Coloring Pages & PDF Book Maker'}</h3>
-        <p>{isKo ? '3~5세·6~8세·9세+ 차종·공룡·동물·건축물·캐릭터 고화질 흑백 도안 프린트' : 'Print-ready cars, dinosaurs, animals, architecture & character sheets by age'}</p>
+        <p>{isKo ? '10개 테마 50종+ 매일 3장 자동 추가 · 차종·공룡·우주·바다·유니콘·만다라' : '50+ crisp coloring pages across 10 themes with 3 new pages added daily'}</p>
       </a>
+      <a href="https://openpick-art.printify.me/" target="_blank" rel="noopener noreferrer" class="tool-card">
+        <span class="badge" style="margin-bottom: 4px;">Printify Store · 20 Goods</span>
+        <h3>{isKo ? 'OpenPick 미니멀 아트 포스터·노트·에코백 스토어' : 'OpenPick Minimalist Art Posters, Notebooks & Totes'}</h3>
+        <p>{isKo ? '연꽃 만다라·대칭 나비·전통 한옥 고화질 포스터·노트·에코백·스티커 글로벌 배송' : 'Shop 20+ crisp line-art posters, spiral notebooks, cotton totes & vinyl stickers'}</p>
+      </a>
+      {isKo && (
+        <a href="/planners/" class="tool-card">
+          <span class="badge" style="margin-bottom: 4px;">무료 PDF · 10종</span>
+          <h3>무료 한글 A4 라이프 플래너 PDF 10종 모음</h3>
+          <p>주간·습관·공부·독서·식단·여행·가정·커리어·콘텐츠·행사 플래너 &amp; 합본 ZIP</p>
+        </a>
+      )}
+      {isKo && (
+        <a href="/biz-tools/" class="tool-card">
+          <span class="badge" style="margin-bottom: 4px;">사업 계산기 · 10종</span>
+          <h3>소상공인·셀러 무료 사업 계산기 &amp; 업무 도구</h3>
+          <p>손익분기점·판매마진·할인가·배송비·견적서·안전재고·불량률·근무시간 계산기</p>
+        </a>
+      )}
+      {isKo && (
+        <a href="/excel-pro/" class="tool-card">
+          <span class="badge" style="margin-bottom: 4px;">Excel PRO · 25종</span>
+          <h3>비즈니스 실무 엑셀 템플릿 PRO 25종 카탈로그</h3>
+          <p>매크로 없는 자동 수식 서식(AS·재고·온라인정산·손익·견적·미수금) 25종 번들</p>
+        </a>
+      )}
       <a href="/ai-models/" class="tool-card">
         <span class="badge" style="margin-bottom: 4px;">AI Pricing · Daily</span>
         <h3>{isKo ? '실시간 AI 모델 API 가격표 & 무료 LLM' : 'Live AI Model Pricing & Free LLMs'}</h3>
@@ -128,6 +154,7 @@ const defaultCategory = 'compress';
           <p>서울시 공식 Open API 접수 현황 조회 및 빈자리 알림 신청</p>
         </a>
       )}
+      <a href="/sheet/" class="tool-card"><span class="badge">OpenPick Sheet · KO</span><h3>PDF 발주서 엑셀 변환 · 주문 대조</h3><p>금액 오류와 발주 누락을 브라우저에서 확인하세요.</p></a>
       <a href="/cost/" class="tool-card">
         <span class="badge" style="margin-bottom: 4px;">AI · Cloud</span>
         <h3>{isKo ? 'AI·클라우드 비용 비교기' : 'AI & Cloud Cost Simulator'}</h3>
