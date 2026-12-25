@@ -24,6 +24,7 @@ export const GET: APIRoute = ({ site }) => {
     `${base}/sudoku/`,
     `${base}/report/`,
     `${base}/bids/`,
+    `${base}/grants/`,
     `${base}/slots/`,
     `${base}/cleaning-bid/`,
     `${base}/embroidery-calc/`,
