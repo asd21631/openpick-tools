@@ -2,8 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="연령별(3~5세, 6~8세, 9세+) 자동차·공룡·동물·건축물·캐릭터 고화질 색칠공부 도안 무료 A4 인쇄 및 PDF 다운로드. Free printable coloring pages PDF by age and theme.">
-<title>연령별 무료 색칠공부 도안 프린트 · A4 PDF | OpenPick Coloring Library</title>
+<meta name="description" content="연령별(3~5세, 6~8세, 9세+) 자동차·공룡·동물·건축물·캐릭터·우주·바다·음식·자연 만다라·판타지 고화질 색칠공부 도안 무료 A4 인쇄 및 PDF 다운로드. Free printable coloring pages PDF across 10 themes.">
+<title>연령별 무료 색칠공부 도안 프린트 · A4 PDF (10개 테마) | OpenPick Coloring Library</title>
 <meta name="google-adsense-account" content="ca-pub-5292655524983549" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5292655524983549" crossorigin="anonymous"></script>
 <style>
@@ -61,7 +61,7 @@ footer a{color:#1d4ed8;text-decoration:none;font-weight:700}
       <button type="button" class="lang-btn" id="lang-toggle">English / 한국어</button>
     </div>
     <h1 id="h-title">연령별 무료 색칠공부 도안 프린트 · A4 PDF</h1>
-    <p id="h-sub">차종 · 공룡 · 동물 · 건축물 · 캐릭터 고화질 흑백 도안을 회원가입 없이 1초 만에 인쇄하거나 나만의 색칠북 PDF로 묶어 받으세요.</p>
+    <p id="h-sub">차종·공룡·동물·건축물·캐릭터·우주·바다·음식·만다라·판타지 10개 테마 고화질 흑백 도안이 매일 자동 추가됩니다. 회원가입 없이 1초 인쇄·나만의 PDF 책 제작까지!</p>
   </header>
 
   <section class="bar">
@@ -75,11 +75,16 @@ footer a{color:#1d4ed8;text-decoration:none;font-weight:700}
     <div class="chips" id="theme-chips">
       <span class="chip-lbl" id="lbl-theme">테마:</span>
       <button type="button" class="chip on" data-theme="">전체</button>
-      <button type="button" class="chip" data-theme="cars">차종 · 탈것</button>
+      <button type="button" class="chip" data-theme="cars">차종·탈것</button>
       <button type="button" class="chip" data-theme="dinosaurs">공룡</button>
       <button type="button" class="chip" data-theme="animals">동물</button>
       <button type="button" class="chip" data-theme="architecture">건축물</button>
       <button type="button" class="chip" data-theme="characters">캐릭터</button>
+      <button type="button" class="chip" data-theme="space">우주·행성</button>
+      <button type="button" class="chip" data-theme="ocean">바다생물</button>
+      <button type="button" class="chip" data-theme="food">귀여운 음식</button>
+      <button type="button" class="chip" data-theme="nature">자연·만다라</button>
+      <button type="button" class="chip" data-theme="fantasy">판타지·마법</button>
     </div>
     <div class="book-bar">
       <span id="status" class="status"></span>
@@ -103,7 +108,8 @@ footer a{color:#1d4ed8;text-decoration:none;font-weight:700}
 <script type="module">
 import { PDFDocument } from 'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.esm.min.js';
 
-const PAGES = [{"id":"car-firetruck-3-5","age":"3-5","theme":"cars","file":"car-firetruck-3-5.png","title_ko":"웃는 소방차와 사다리","title_en":"Smiling Fire Truck","desc_ko":"3~5세 유아가 크레파스로 쉽게 칠할 수 있는 굵은 선 소방차 도안","desc_en":"Bold thick outlines of a friendly fire truck with big wheels for ages 3-5"},{"id":"dino-trex-3-5","age":"3-5","theme":"dinosaurs","file":"dino-trex-3-5.png","title_ko":"아기 티라노사우루스와 야자수","title_en":"Happy Baby T-Rex Dinosaur","desc_ko":"둥글고 귀여운 아기 공룡과 화산·구름 유아용 색칠 도안","desc_en":"Adorable smiling baby T-Rex next to a palm tree and volcano for toddlers"},{"id":"animal-panda-6-8","age":"6-8","theme":"animals","file":"animal-panda-6-8.png","title_ko":"대나무 숲의 아기 판다","title_en":"Cute Panda in Bamboo Forest","desc_ko":"대나무·나비·꽃과 함께하는 6~8세 초등용 동물 색칠공부 도안","desc_en":"Playful giant panda eating bamboo surrounded by butterflies and flowers"},{"id":"char-spacecat-6-8","age":"6-8","theme":"characters","file":"char-spacecat-6-8.png","title_ko":"우주비행사 고양이와 로켓","title_en":"Astronaut Cat & Rocket Ship","desc_ko":"우주복을 입은 고양이 캐릭터와 행성·로켓 모험 도안","desc_en":"Cheerful cat astronaut waving beside a rocket ship, stars, and ringed planet"},{"id":"arch-castle-9plus","age":"9+","theme":"architecture","file":"arch-castle-9plus.png","title_ko":"동화 속 유럽 고성과 돌다리","title_en":"Fairytale European Hilltop Castle","desc_ko":"첨탑·아치형 돌다리·강물까지 정교하게 채색하는 9세 이상·성인 건축 도안","desc_en":"Detailed fairytale castle with spires, arched stone bridge, and river for ages 9+ and adults"},{"id":"dino-bronto-3-5","age":"3-5","theme":"dinosaurs","file":"dino-bronto-3-5.png","title_ko":"목이 긴 아기 브라키오사우루스","title_en":"Friendly Long-Neck Dinosaur","desc_ko":"나뭇잎을 먹는 순한 긴목 공룡 유아용 굵은 선 도안","desc_en":"Cute long-neck dinosaur munching leaves with bold easy outlines for ages 3-5"}];
+const PAGES = [{"id":"car-firetruck-3-5","age":"3-5","theme":"cars","file":"car-firetruck-3-5.png","title_ko":"웃는 소방차와 사다리","title_en":"Smiling Fire Truck","desc_ko":"3~5세 유아가 크레파스로 쉽게 칠할 수 있는 굵은 선 소방차 도안","desc_en":"Bold thick outlines of a friendly fire truck with big wheels for ages 3-5"},{"id":"dino-trex-3-5","age":"3-5","theme":"dinosaurs","file":"dino-trex-3-5.png","title_ko":"아기 티라노사우루스와 야자수","title_en":"Happy Baby T-Rex Dinosaur","desc_ko":"둥글고 귀여운 아기 공룡과 화산·구름 유아용 색칠 도안","desc_en":"Adorable smiling baby T-Rex next to a palm tree and volcano for toddlers"},{"id":"animal-panda-6-8","age":"6-8","theme":"animals","file":"animal-panda-6-8.png","title_ko":"대나무 숲의 아기 판다","title_en":"Cute Panda in Bamboo Forest","desc_ko":"대나무·나비·꽃과 함께하는 6~8세 초등용 동물 색칠공부 도안","desc_en":"Playful giant panda eating bamboo surrounded by butterflies and flowers"},{"id":"char-spacecat-6-8","age":"6-8","theme":"characters","file":"char-spacecat-6-8.png","title_ko":"우주비행사 고양이와 로켓","title_en":"Astronaut Cat & Rocket Ship","desc_ko":"우주복을 입은 고양이 캐릭터와 행성·로켓 모험 도안","desc_en":"Cheerful cat astronaut waving beside a rocket ship, stars, and ringed planet"},{"id":"arch-castle-9plus","age":"9+","theme":"architecture","file":"arch-castle-9plus.png","title_ko":"동화 속 유럽 고성과 돌다리","title_en":"Fairytale European Hilltop Castle","desc_ko":"첨탑·아치형 돌다리·강물까지 정교하게 채색하는 9세 이상·성인 건축 도안","desc_en":"Detailed fairytale castle with spires, arched stone bridge, and river for ages 9+ and adults"},{"id":"dino-bronto-3-5","age":"3-5","theme":"dinosaurs","file":"dino-bronto-3-5.png","title_ko":"목이 긴 아기 브라키오사우루스","title_en":"Friendly Long-Neck Dinosaur","desc_ko":"나뭇잎을 먹는 순한 긴목 공룡 유아용 굵은 선 도안","desc_en":"Cute long-neck dinosaur munching leaves with bold easy outlines for ages 3-5"},{"id":"space-rocket-3-5","age":"3-5","theme":"space","file":"space-rocket-3-5.png","title_ko":"우주로 출발 아기 로켓","title_en":"Blast-Off Baby Rocket","desc_ko":"별과 행성 사이로 날아오르는 굵은 선 우주 로켓 유아 색칠 도안","desc_en":"Bold cartoon space rocket blasting off past stars and planets for ages 3-5"},{"id":"ocean-whale-3-5","age":"3-5","theme":"ocean","file":"ocean-whale-3-5.png","title_ko":"물줄기 뿜는 아기 고래","title_en":"Happy Spouting Baby Whale","desc_ko":"파도 위에서 신나게 물줄기를 뿜는 귀여운 아기 고래 도안","desc_en":"Smiling baby whale spouting water over gentle ocean waves for ages 3-5"},{"id":"food-cupcake-3-5","age":"3-5","theme":"food","file":"food-cupcake-3-5.png","title_ko":"체리 올라간 웃는 컵케이크","title_en":"Smiling Cherry Cupcake","desc_ko":"동글동글 생크림과 체리가 올라간 귀여운 컵케이크 유아 도안","desc_en":"Kawaii smiling cupcake with fluffy frosting, sprinkles, and a cherry on top"},{"id":"fantasy-unicorn-3-5","age":"3-5","theme":"fantasy","file":"fantasy-unicorn-3-5.png","title_ko":"무지개 아기 유니콘","title_en":"Cute Rainbow Baby Unicorn","desc_ko":"반짝이는 뿔과 구름 위 무지개가 어우러진 귀여운 유니콘 도안","desc_en":"Adorable baby unicorn with spiral horn, stars, and rainbow arc for ages 3-5"},{"id":"nature-mandala-lotus-9plus","age":"9+","theme":"nature","file":"nature-mandala-lotus-9plus.png","title_ko":"연꽃 기하학 힐링 만다라","title_en":"Geometric Lotus Healing Mandala","desc_ko":"대칭 연꽃잎과 점묘 패턴으로 몰입하기 좋은 9세+·성인 힐링 만다라","desc_en":"Symmetrical layered lotus mandala designed for mindful coloring ages 9+ and adults"}];
+const ALL_THEMES = {"cars":{"ko":"차종·탈것","en":"Vehicles"},"dinosaurs":{"ko":"공룡","en":"Dinosaurs"},"animals":{"ko":"동물","en":"Animals"},"architecture":{"ko":"건축물","en":"Architecture"},"characters":{"ko":"캐릭터","en":"Characters"},"space":{"ko":"우주·행성","en":"Space"},"ocean":{"ko":"바다생물","en":"Ocean"},"food":{"ko":"귀여운 음식","en":"Kawaii Food"},"nature":{"ko":"자연·만다라","en":"Nature & Mandalas"},"fantasy":{"ko":"판타지·마법","en":"Fantasy & Magic"}};
 let lang = (navigator.language || '').toLowerCase().startsWith('ko') ? 'ko' : 'en';
 let activeAge = '';
 let activeTheme = '';
@@ -114,8 +120,8 @@ const AGE_LABELS = {
   en: { '3-5': 'Ages 3-5 (Bold)', '6-8': 'Ages 6-8', '9+': 'Ages 9+ & Adults' },
 };
 const THEME_LABELS = {
-  ko: { cars: '차종·탈것', dinosaurs: '공룡', animals: '동물', architecture: '건축물', characters: '캐릭터' },
-  en: { cars: 'Vehicles', dinosaurs: 'Dinosaurs', animals: 'Animals', architecture: 'Architecture', characters: 'Characters' },
+  ko: Object.fromEntries(Object.entries(ALL_THEMES).map(([k, v]) => [k, v.ko])),
+  en: Object.fromEntries(Object.entries(ALL_THEMES).map(([k, v]) => [k, v.en])),
 };
 
 const grid = document.getElementById('grid');
@@ -136,10 +142,19 @@ function updateChromeText() {
     ? '연령별 무료 색칠공부 도안 프린트 · A4 PDF'
     : 'Free Printable Coloring Pages & Custom A4 PDF Book Maker';
   document.getElementById('h-sub').textContent = isKo
-    ? '차종 · 공룡 · 동물 · 건축물 · 캐릭터 고화질 흑백 도안을 회원가입 없이 1초 만에 인쇄하거나 나만의 색칠북 PDF로 묶어 받으세요.'
-    : 'Download crisp print-ready coloring pages by age group (Cars, Dinosaurs, Animals, Architecture & Characters) or bundle them into one A4 PDF booklet.';
+    ? '차종·공룡·동물·건축물·캐릭터·우주·바다·음식·만다라·판타지 10개 테마 고화질 도안이 매일 자동 추가됩니다. 회원가입 없이 1초 인쇄·나만의 PDF 책 제작까지!'
+    : 'New crisp coloring pages added daily across 10 themes (Vehicles, Dinosaurs, Animals, Architecture, Characters, Space, Ocean, Food, Mandalas & Fantasy). Print A4 or bundle into a custom PDF booklet!';
   document.getElementById('lbl-age').textContent = isKo ? '연령대:' : 'Age:';
   document.getElementById('lbl-theme').textContent = isKo ? '테마:' : 'Theme:';
+  for (const b of document.querySelectorAll('#age-chips .chip')) {
+    const a = b.dataset.age || '';
+    b.textContent = a ? (AGE_LABELS[lang][a] || a) : (isKo ? '전체' : 'All');
+  }
+  for (const b of document.querySelectorAll('#theme-chips .chip')) {
+    const t = b.dataset.theme || '';
+    const cnt = t ? PAGES.filter(p => p.theme === t).length : PAGES.length;
+    b.textContent = (t ? (THEME_LABELS[lang][t] || t) : (isKo ? '전체' : 'All')) + ' (' + cnt + ')';
+  }
   document.getElementById('select-all-btn').textContent = isKo ? '현재 화면 전체 선택' : 'Select All Shown';
   document.getElementById('make-book-btn').textContent = isKo
     ? '선택 도안 묶음 A4 PDF 만들기 (' + selected.size + '장)'
