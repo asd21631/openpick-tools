@@ -2,8 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="매일 자동 갱신되는 공식 USD·엔화·유로 환율과 미국 $200 / 일반 $150 해외직구 관부가세 면세 한도 계산기입니다.">
-<title>실시간 환율 &amp; 해외직구 관부가세($150/$200) 계산기 | OpenPick</title>
+<meta name="description" content="매일 자동 갱신되는 공식 USD·엔화·유로 환율, 미국 $200/일반 $150 해외직구 관부가세 계산기, 시중은행 vs 핀테크 해외송금 수수료 비교기입니다.">
+<title>실시간 환율 · 해외직구 관부가세 · 해외송금 수수료 비교 | OpenPick</title>
 <meta name="google-adsense-account" content="ca-pub-5292655524983549" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5292655524983549" crossorigin="anonymous"></script>
 <style>
@@ -28,7 +28,7 @@ footer{font-size:13px;color:#64748b;margin-top:18px;line-height:1.7}
 </head>
 <body>
 <header>
-  <small>공식 ECB 환율 기준 (2026-12-24 · 매일 자동 갱신 · 2026-12-25 12:38 KST)</small>
+  <small>공식 ECB 환율 기준 (2026-12-24 · 매일 자동 갱신 · 2026-12-25 12:42 KST)</small>
   <h1>실시간 환율 &amp; 해외직구 관부가세 계산기</h1>
   <div class="rate-grid">
     <div class="rate-box"><small>미국 USD 1$</small><strong>1,334.8원</strong></div>
@@ -95,6 +95,30 @@ footer{font-size:13px;color:#64748b;margin-top:18px;line-height:1.7}
   <div id="q-res" class="res"></div>
 </section>
 
+<section class="card">
+  <h2>3. 해외송금 수수료 비교 (시중은행 vs 온라인 송금)</h2>
+  <div class="grid-2">
+    <div>
+      <label for="w-cur">받는 통화</label>
+      <select id="w-cur">
+        <option value="USD">미국 달러 (USD)</option>
+        <option value="EUR">유럽 유로 (EUR)</option>
+        <option value="JPY">일본 엔 (JPY)</option>
+        <option value="GBP">영국 파운드 (GBP)</option>
+      </select>
+    </div>
+    <div>
+      <label for="w-krw">보낼 금액 (원화 KRW)</label>
+      <input id="w-krw" type="number" min="100000" step="100000" value="1000000" />
+    </div>
+  </div>
+  <div id="w-res" class="res"></div>
+  <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+    <span style="font-size:12px;color:#64748b">※ 시중은행 일반 전신송금(송금·전신·중계수수료+환전스프레드 가정)과 온라인 저수수료 송금의 참고 비교치이며, 실제 수수료는 은행·우대율·프로모션에 따라 달라집니다.</span>
+    <a href="https://wise.com/" target="_blank" rel="noopener noreferrer" data-track-type="fx-remit" data-track-label="Wise 공식 수수료 확인" style="padding:10px 14px;border-radius:10px;background:#0f172a;color:#a7f3d0;font-size:14px">Wise 공식 실시간 수수료 확인 ↗</a>
+  </div>
+</section>
+
 <footer>
   안내: 유럽중앙은행(ECB) 공식 참고 환율 기반 추정치입니다. 실제 과세 시 관세청 주간 고시환율과 선편/특송 과세운임이 적용되므로 면세 한도 직전 금액은 여유를 두고 결제하세요.<br>
   <a href="/ko/">OpenPick 도구 홈 ↗</a> · <a href="/grants/">전국 정부 지원사업 ↗</a> · <a href="/bids/">입찰 공고 모음 ↗</a>
@@ -144,9 +168,26 @@ function calcQuick() {
     <div style="font-size:13px;color:#64748b">카드 해외결제 수수료(~1.5%) 포함 시 약 ${Math.round(krw * 1.015).toLocaleString()}원</div>`;
 }
 
+function calcWire() {
+  const cur = document.getElementById('w-cur').value;
+  const krw = Math.max(0, Number(document.getElementById('w-krw').value) || 0);
+  const bankFeeKrw = 25000 + krw * 0.015; // 전신료+송금·중계수수료 추정 + 환전 스프레드 ~1.5%
+  const fintechFeeKrw = 3500 + krw * 0.006; // 온라인 저수수료 송금 추정 ~0.6%
+  const bankRecv = (Math.max(0, krw - bankFeeKrw) / (usdTo.KRW || 1350)) * (usdTo[cur] || 1);
+  const finRecv = (Math.max(0, krw - fintechFeeKrw) / (usdTo.KRW || 1350)) * (usdTo[cur] || 1);
+  const saveKrw = Math.max(0, bankFeeKrw - fintechFeeKrw);
+  document.getElementById('w-res').innerHTML = `
+    <div style="font-size:14px;color:#0f766e;font-weight:800">온라인 송금 이용 시 예상 절감액: 약 ${Math.round(saveKrw).toLocaleString()}원</div>
+    <div class="breakdown" style="margin-top:8px">
+      <span>· 온라인 저수수료 송금 예상 수취액: <strong>${finRecv.toFixed(2)} ${cur}</strong> (추정 비용 약 ${Math.round(fintechFeeKrw).toLocaleString()}원)</span>
+      <span>· 시중은행 일반 전신송금 예상 수취액: <strong>${bankRecv.toFixed(2)} ${cur}</strong> (추정 비용 약 ${Math.round(bankFeeKrw).toLocaleString()}원)</span>
+    </div>`;
+}
+
 ['cur','amt','origin','duty'].forEach(id => document.getElementById(id).addEventListener('input', calcTax));
 ['q-cur','q-amt'].forEach(id => document.getElementById(id).addEventListener('input', calcQuick));
-calcTax(); calcQuick();
+['w-cur','w-krw'].forEach(id => document.getElementById(id).addEventListener('input', calcWire));
+calcTax(); calcQuick(); calcWire();
 </script>
 <script src="/openpick-tracking.js" defer></script>
 </body></html>
