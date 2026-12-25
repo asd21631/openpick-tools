@@ -22,6 +22,7 @@ export const GET: APIRoute = ({ site }) => {
     `${base}/overlay/`,
     `${base}/soundboard/`,
     `${base}/sudoku/`,
+    `${base}/coloring/`,
     `${base}/report/`,
     `${base}/bids/`,
     `${base}/grants/`,
