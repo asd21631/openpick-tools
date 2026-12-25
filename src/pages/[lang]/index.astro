@@ -91,6 +91,13 @@ const defaultCategory = 'compress';
           <p>청소·전기·소방·방역 기초금액과 제출마감을 매일 자동 정리</p>
         </a>
       )}
+      {isKo && (
+        <a href="/slots/" class="tool-card">
+          <span class="badge" style="margin-bottom: 4px;">공공 예약 · 빈자리</span>
+          <h3>공공 체육·캠핑 예약 빈자리 모니터</h3>
+          <p>서울시 공식 Open API 접수 현황 조회 및 빈자리 알림 신청</p>
+        </a>
+      )}
       <a href="/cost/" class="tool-card">
         <span class="badge" style="margin-bottom: 4px;">AI · Cloud</span>
         <h3>{isKo ? 'AI·클라우드 비용 비교기' : 'AI & Cloud Cost Simulator'}</h3>
