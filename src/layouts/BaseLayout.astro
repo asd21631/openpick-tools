@@ -31,6 +31,7 @@ const koUrl = `${base}/ko/${pathWithoutLang}`.replace(/([^:])\/+/g, '$1/');
     <link rel="alternate" hreflang="ko" href={koUrl} />
     <link rel="alternate" hreflang="x-default" href={koUrl} />
     <meta name="google-adsense-account" content="ca-pub-5292655524983549" />
+    <meta name="p:domain_verify" content="2f8b142097abe376b520893d53628be2"/>
     <script
       async
       src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5292655524983549"
@@ -63,29 +64,6 @@ const koUrl = `${base}/ko/${pathWithoutLang}`.replace(/([^:])\/+/g, '$1/');
         }
       </div>
     </footer>
-    <script is:inline>
-      (function () {
-        if (navigator.sendBeacon) {
-          var pv = JSON.stringify({ target_type: 'tools_pv', label: 'tools:pv', path: location.pathname });
-          navigator.sendBeacon('https://openpick.kr/api/track/click', new Blob([pv], { type: 'text/plain' }));
-        }
-        document.addEventListener('click', function (e) {
-          var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-          if (!a) return;
-          var href = a.href || '';
-          var type = '';
-          if (href.indexOf('coupang.com') !== -1) type = 'coupang';
-          else if (href.indexOf('gumroad.com') !== -1) type = 'gumroad';
-          else if (href.indexOf('vultr.com') !== -1) type = 'vultr';
-          if (!type || !navigator.sendBeacon) return;
-          var payload = JSON.stringify({
-            target_type: type,
-            label: 'tools:' + (a.textContent || '').trim().slice(0, 40),
-            path: location.pathname,
-          });
-          navigator.sendBeacon('https://openpick.kr/api/track/click', new Blob([payload], { type: 'text/plain' }));
-        });
-      })();
-    </script>
+    <script is:inline src="/openpick-tracking.js" defer></script>
   </body>
 </html>
