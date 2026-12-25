@@ -84,6 +84,24 @@ const defaultCategory = 'compress';
         <h3>{isKo ? '해외 크리에이터 도구 비교' : 'Creator Tool Comparison'}</h3>
         <p>{isKo ? '영상 편집·녹음·라이브 방송 도구를 목적별로 비교' : 'Compare editing, recording, and live streaming tools by workflow'}</p>
       </a>
+      <a href="/ai-models/" class="tool-card">
+        <span class="badge" style="margin-bottom: 4px;">AI Pricing · Daily</span>
+        <h3>{isKo ? '실시간 AI 모델 API 가격표 & 무료 LLM' : 'Live AI Model Pricing & Free LLMs'}</h3>
+        <p>{isKo ? '480+ AI 모델의 1M 토큰당 가격과 무료 모델 매일 자동 비교' : 'Compare 1M token costs & free tiers across 480+ live AI models'}</p>
+      </a>
+      {isKo ? (
+        <a href="/fx/" class="tool-card">
+          <span class="badge" style="margin-bottom: 4px;">환율 · 해외직구</span>
+          <h3>실시간 환율 &amp; 해외직구 관부가세 계산기</h3>
+          <p>ECB 공식 환율 + $150/$200 면세 한도·관부가세 즉시 계산</p>
+        </a>
+      ) : (
+        <a href="/remote-jobs/" class="tool-card">
+          <span class="badge" style="margin-bottom: 4px;">Remote Jobs · Daily</span>
+          <h3>Daily Remote Tech &amp; AI Jobs</h3>
+          <p>Fresh global remote engineering, AI, data &amp; design roles updated daily</p>
+        </a>
+      )}
       {isKo && (
         <a href="/grants/" class="tool-card">
           <span class="badge" style="margin-bottom: 4px;">정부 지원사업 · 전국</span>

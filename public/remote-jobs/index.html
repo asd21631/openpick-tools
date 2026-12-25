@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Fresh global remote software engineering, AI, data, DevOps, product, and design jobs updated daily.">
+<title>Daily Remote Tech &amp; AI Jobs Board (12 Openings) | OpenPick</title>
+<meta name="google-adsense-account" content="ca-pub-5292655524983549" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5292655524983549" crossorigin="anonymous"></script>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:24px 16px 60px;max-width:900px;background:#0b1120;color:#f1f5f9;font:15px/1.55 system-ui,-apple-system,sans-serif}
+header,.card,.job{background:#111827;border:1px solid #1f2937;border-radius:16px;padding:18px 20px;margin-bottom:14px}
+header{background:linear-gradient(135deg,#0f172a,#064e3b);border-color:#047857}
+h1{margin:6px 0 8px;font-size:clamp(24px,4vw,32px)}.muted{color:#94a3b8;font-size:13px}
+.controls{display:grid;grid-template-columns:2fr 1fr auto;gap:10px;align-items:center}
+input,select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #334155;background:#090f1d;color:#f8fafc;font:inherit}
+label.chk{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#34d399;white-space:nowrap}
+.job-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.job h2{margin:6px 0 4px;font-size:18px}.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tag{padding:3px 9px;border-radius:999px;background:#1e293b;color:#cbd5e1;font-size:12px}
+.sal{color:#facc15;font-weight:700;font-size:13px}
+a.apply{display:inline-block;margin-top:6px;color:#38bdf8;font-weight:700;text-decoration:none}
+@media(max-width:680px){.controls{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <span class="muted" style="color:#a7f3d0">AUTO-UPDATED DAILY · 2026-12-25 12:38 KST</span>
+  <h1>Daily Remote Tech, AI &amp; Design Jobs</h1>
+  <div class="muted">12 curated remote listings · Powered by Remotive public feed</div>
+</header>
+
+<div class="card">
+  <div class="controls">
+    <input id="q" type="search" placeholder="Search role, skill, or company (e.g. AI, Python, React, Senior)" />
+    <select id="cat"><option value="">All categories</option><option>Customer Service</option><option>Finance</option><option>Information Technology</option><option>Marketing</option><option>Sales</option><option>Software Development</option><option>Writing</option></select>
+    <label class="chk"><input id="ww" type="checkbox"> Worldwide / APAC</label>
+  </div>
+  <div id="cnt" class="muted" style="margin-top:10px"></div>
+</div>
+
+<div id="jobs"></div>
+
+<footer class="muted">
+  Job feed attribution: Listings sourced via <a style="color:#38bdf8" href="https://remotive.com/" target="_blank" rel="noopener noreferrer">Remotive</a> public API. Click any role to view full requirements and apply on Remotive.<br>
+  <a style="color:#38bdf8" href="/en/">OpenPick Home</a> · <a style="color:#38bdf8" href="/ai-models/">Live AI Model Pricing</a> · <a style="color:#38bdf8" href="/en/creator-tools/">Creator Tools</a>
+</footer>
+
+<script>
+const JOBS = [{"title": "Senior React Full-stack Developer", "company": "Lemon.io", "category": "Software Development", "loc": "USA, Canada, South Africa, Morocco, Europe, APAC, Latin America (LATAM), Western Asia (Middle East)", "salary": "", "date": "2026-12-18", "url": "https://remotive.com/remote-jobs/software-development/senior-react-full-stack-developer-2091138", "tags": [".Net", "android", "AWS", "C++", "fullstack"]}, {"title": "Relentlessly Curious Payments Operations Specialist", "company": "YNAB", "category": "Finance", "loc": "USA", "salary": "$75k - $95k", "date": "2026-12-17", "url": "https://remotive.com/remote-jobs/finance/relentlessly-curious-payments-operations-specialist-2091220", "tags": ["accounting", "go", "sql", "teaching", "AI/ML"]}, {"title": "Tech Lead Full-Stack Rails Engineer", "company": "Mitre Media", "category": "Software Development", "loc": "USA, Canada, USA timezones", "salary": "$170k - $200k", "date": "2026-12-14", "url": "https://remotive.com/remote-jobs/software-development/tech-lead-full-stack-rails-engineer-2069746", "tags": ["api", "CSS", "docker", "elasticsearch", "fullstack"]}, {"title": "Remote Office Assistant", "company": "Coalition Technologies ", "category": "Marketing", "loc": "Worldwide", "salary": "$35,3k- $52k", "date": "2026-12-11", "url": "https://remotive.com/remote-jobs/marketing/remote-office-assistant-1680495", "tags": ["CSS", "excel", "frontend", "git", "html"]}, {"title": "Customer Service Representative", "company": "ShyftOff", "category": "Customer Service", "loc": "USA", "salary": "$14 - $20/hour", "date": "2026-12-11", "url": "https://remotive.com/remote-jobs/customer-service/customer-service-representative-2091171", "tags": ["video", "healthcare", "retail", "onboarding", "financial services"]}, {"title": "Inside Sales Contractor", "company": "Credit Wellness, LLC", "category": "Sales", "loc": "Worldwide", "salary": "OTE $25k - $35k", "date": "2026-12-08", "url": "https://remotive.com/remote-jobs/sales/inside-sales-contractor-2086540", "tags": ["CRM", "google sheets", "financial services", "Inside Sales"]}, {"title": "Tier III Service Desk Engineer", "company": "Unio Digital", "category": "Information Technology", "loc": "Worldwide", "salary": "", "date": "2026-12-07", "url": "https://remotive.com/remote-jobs/information-technology/tier-iii-service-desk-engineer-2091045", "tags": ["azure", "cisco", "security", "video", "documentation"]}, {"title": "US Remote Patient Care Advocate (Customer Service)", "company": "VXI Global Solutions", "category": "Customer Service", "loc": "USA", "salary": "$25k - $35k", "date": "2026-12-05", "url": "https://remotive.com/remote-jobs/customer-service/us-remote-patient-care-advocate-customer-service-2091168", "tags": ["healthcare", "insurance"]}, {"title": "Freelance Writer", "company": "IAPWE", "category": "Writing", "loc": "Worldwide", "salary": "$50-$75 /hour", "date": "2026-12-04", "url": "https://remotive.com/remote-jobs/writing/freelance-writer-1185979", "tags": ["REST"]}, {"title": "Freelance Copywriter", "company": "Coalition Technologies ", "category": "Writing", "loc": "Worldwide", "salary": "$20k -$35k", "date": "2026-12-02", "url": "https://remotive.com/remote-jobs/writing/freelance-copywriter-1749306", "tags": ["accounting", "excel", "research", "data analysis", "bookkeeping"]}, {"title": "Full-Stack Developer", "company": "Fluence International, Inc.", "category": "Software Development", "loc": "Worldwide", "salary": "$3.5k–$5k/month", "date": "2026-11-29", "url": "https://remotive.com/remote-jobs/software-development/full-stack-developer-2091165", "tags": ["admin", "api", "AWS", "backend", "cloud"]}, {"title": "WordPress Theme & Plugin Developer", "company": "Steward Web Development", "category": "Software Development", "loc": "Americas, LATAM, Canada, USA timezones", "salary": "$57K - $67K", "date": "2026-11-24", "url": "https://remotive.com/remote-jobs/software-development/wordpress-theme-plugin-developer-2091179", "tags": ["fullstack", "wordpress", "OOP", "themes"]}];
+const q = document.getElementById('q');
+const cat = document.getElementById('cat');
+const ww = document.getElementById('ww');
+const box = document.getElementById('jobs');
+const cnt = document.getElementById('cnt');
+
+function render() {
+  const term = q.value.trim().toLowerCase();
+  const c = cat.value;
+  const list = JOBS.filter((j) => {
+    if (c && j.category !== c) return false;
+    if (ww.checked && !/worldwide|anywhere|apac|asia/i.test(j.loc)) return false;
+    if (term && !(`${j.title} ${j.company} ${j.tags.join(' ')} ${j.loc}`).toLowerCase().includes(term)) return false;
+    return true;
+  });
+  cnt.textContent = `${list.length} remote jobs shown`;
+  box.innerHTML = list.map((j) => `<article class="job">
+    <div class="job-top">
+      <span class="muted">${j.company} · ${j.category}</span>
+      <span class="muted">${j.date}</span>
+    </div>
+    <h2>${j.title}</h2>
+    <div class="muted">Location: ${j.loc}${j.salary ? ' · <span class="sal">' + j.salary + '</span>' : ''}</div>
+    <div class="tags">${j.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+    <a class="apply" href="${j.url}" target="_blank" rel="noopener noreferrer">View &amp; Apply on Remotive ↗</a>
+  </article>`).join('');
+}
+[q, cat, ww].forEach(el => el.addEventListener('input', render));
+render();
+</script>
+<script src="/openpick-tracking.js" defer></script>
+</body></html>

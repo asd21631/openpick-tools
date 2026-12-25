@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="매일 자동 갱신되는 공식 USD·엔화·유로 환율과 미국 $200 / 일반 $150 해외직구 관부가세 면세 한도 계산기입니다.">
+<title>실시간 환율 &amp; 해외직구 관부가세($150/$200) 계산기 | OpenPick</title>
+<meta name="google-adsense-account" content="ca-pub-5292655524983549" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5292655524983549" crossorigin="anonymous"></script>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:24px 16px 60px;max-width:720px;background:#f4f7fb;color:#0f172a;font:16px/1.6 system-ui;word-break:keep-all}
+header,.card{background:#fff;border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 4px 16px rgba(15,23,42,.06)}
+header{background:linear-gradient(135deg,#0f172a,#0369a1);color:#fff}
+header small{color:#bae6fd;font-size:13px}h1{font-size:25px;margin:6px 0}h2{font-size:19px;margin:0 0 12px}
+.rate-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin-top:12px}
+.rate-box{background:rgba(255,255,255,.12);padding:12px;border-radius:12px}
+.rate-box small{display:block;color:#e0f2fe;font-size:12px}.rate-box strong{font-size:20px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:13px;font-weight:700;color:#475569;margin-bottom:4px}
+input,select{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;background:#fff}
+.res{margin-top:16px;padding:16px;border-radius:14px;background:#f8fafc;border:1px solid #cbd5e1}
+.res.free{background:#ecfdf5;border-color:#10b981}.res.tax{background:#fff7ed;border-color:#f97316}
+.big{font-size:26px;font-weight:900;margin:4px 0}
+.breakdown{display:grid;gap:4px;font-size:14px;color:#334155;margin-top:8px}
+a{color:#0284c7;text-decoration:none;font-weight:700}
+footer{font-size:13px;color:#64748b;margin-top:18px;line-height:1.7}
+@media(max-width:540px){.grid-2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <small>공식 ECB 환율 기준 (2026-12-24 · 매일 자동 갱신 · 2026-12-25 12:38 KST)</small>
+  <h1>실시간 환율 &amp; 해외직구 관부가세 계산기</h1>
+  <div class="rate-grid">
+    <div class="rate-box"><small>미국 USD 1$</small><strong>1,334.8원</strong></div>
+    <div class="rate-box"><small>일본 JPY 100¥</small><strong>824.2원</strong></div>
+    <div class="rate-box"><small>유럽 EUR 1€</small><strong>1,427.5원</strong></div>
+    <div class="rate-box"><small>중국 CNY 1¥</small><strong>199.8원</strong></div>
+  </div>
+</header>
+
+<section class="card">
+  <h2>1. 해외직구 관부가세 계산기 ($150 / 미국 $200 면세 체크)</h2>
+  <div class="grid-2">
+    <div>
+      <label for="cur">결제 통화</label>
+      <select id="cur">
+        <option value="USD">미국 달러 (USD)</option>
+        <option value="JPY">일본 엔화 (JPY)</option>
+        <option value="EUR">유럽 유로 (EUR)</option>
+        <option value="GBP">영국 파운드 (GBP)</option>
+        <option value="CNY">중국 위안 (CNY)</option>
+      </select>
+    </div>
+    <div>
+      <label for="amt">상품 금액 (현지 배송비·세금 포함)</label>
+      <input id="amt" type="number" min="0" step="1" value="180" />
+    </div>
+    <div>
+      <label for="origin">발송 국가 / 통관 기준</label>
+      <select id="origin">
+        <option value="200">미국 목록통관 ($200 이하 면세)</option>
+        <option value="150">일반 국가 / 일반통관 ($150 이하 면세)</option>
+      </select>
+    </div>
+    <div>
+      <label for="duty">품목별 예상 관세율</label>
+      <select id="duty">
+        <option value="0.13">의류 · 신발 (관세 13% + 부가세 10%)</option>
+        <option value="0.08">가방 · 잡화 · 건기식 (관세 8% + 부가세 10%)</option>
+        <option value="0.065">화장품 · 향수 (관세 6.5% + 부가세 10%)</option>
+        <option value="0">컴퓨터 · 노트북 · 스마트폰 (관세 0% + 부가세 10%)</option>
+      </select>
+    </div>
+  </div>
+  <div id="tax-res" class="res"></div>
+</section>
+
+<section class="card">
+  <h2>2. 여행·송금 빠른 원화 환산</h2>
+  <div class="grid-2">
+    <div>
+      <label for="q-cur">통화</label>
+      <select id="q-cur">
+        <option value="JPY">일본 엔 (JPY)</option>
+        <option value="USD">미국 달러 (USD)</option>
+        <option value="EUR">유럽 유로 (EUR)</option>
+        <option value="CNY">중국 위안 (CNY)</option>
+      </select>
+    </div>
+    <div>
+      <label for="q-amt">외화 금액</label>
+      <input id="q-amt" type="number" min="0" step="100" value="10000" />
+    </div>
+  </div>
+  <div id="q-res" class="res"></div>
+</section>
+
+<footer>
+  안내: 유럽중앙은행(ECB) 공식 참고 환율 기반 추정치입니다. 실제 과세 시 관세청 주간 고시환율과 선편/특송 과세운임이 적용되므로 면세 한도 직전 금액은 여유를 두고 결제하세요.<br>
+  <a href="/ko/">OpenPick 도구 홈 ↗</a> · <a href="/grants/">전국 정부 지원사업 ↗</a> · <a href="/bids/">입찰 공고 모음 ↗</a>
+</footer>
+
+<script>
+const FX = {"date": "2026-12-24", "usd_to": {"CNY": 6.6791, "EUR": 0.93502, "GBP": 0.78278, "JPY": 161.95, "KRW": 1334.75}, "krw_per": {"USD": 1334.75, "JPY100": 824.17, "EUR": 1427.51, "GBP": 1705.14, "CNY": 199.84}};
+const usdTo = Object.assign({ USD: 1 }, FX.usd_to);
+
+function toUsd(cur, amt) { return amt / (usdTo[cur] || 1); }
+function toKrw(cur, amt) { return toUsd(cur, amt) * (usdTo.KRW || 1350); }
+
+function calcTax() {
+  const cur = document.getElementById('cur').value;
+  const amt = Math.max(0, Number(document.getElementById('amt').value) || 0);
+  const limit = Number(document.getElementById('origin').value);
+  const dutyRate = Number(document.getElementById('duty').value);
+  const usdVal = toUsd(cur, amt);
+  const krwVal = toKrw(cur, amt);
+  const box = document.getElementById('tax-res');
+
+  if (usdVal <= limit) {
+    box.className = 'res free';
+    box.innerHTML = `<div><strong>면세 범위입니다 (약 $${usdVal.toFixed(2)} ≤ $${limit})</strong></div>
+      <div class="big">예상 결제액 약 ${Math.round(krwVal).toLocaleString()}원</div>
+      <div class="breakdown"><span>· 예상 관부가세: <strong>0원</strong> (단, 건기식·의약품 등 목록통관 배제 품목은 $150 기준 적용)</span></div>`;
+  } else {
+    const duty = krwVal * dutyRate;
+    const vat = (krwVal + duty) * 0.10;
+    const totalTax = duty + vat;
+    box.className = 'res tax';
+    box.innerHTML = `<div><strong>면세 한도 초과 (약 $${usdVal.toFixed(2)} &gt; $${limit})</strong></div>
+      <div class="big">예상 관부가세 약 ${Math.round(totalTax).toLocaleString()}원</div>
+      <div class="breakdown">
+        <span>· 물품 원화 환산: ${Math.round(krwVal).toLocaleString()}원</span>
+        <span>· 예상 관세 (${(dutyRate*100).toFixed(1)}%): ${Math.round(duty).toLocaleString()}원 · 부가세(10%): ${Math.round(vat).toLocaleString()}원</span>
+        <span>· <strong>총 예상 비용(물품 + 세금): ${Math.round(krwVal + totalTax).toLocaleString()}원</strong></span>
+      </div>`;
+  }
+}
+
+function calcQuick() {
+  const cur = document.getElementById('q-cur').value;
+  const amt = Math.max(0, Number(document.getElementById('q-amt').value) || 0);
+  const krw = toKrw(cur, amt);
+  document.getElementById('q-res').innerHTML = `<div class="big">${amt.toLocaleString()} ${cur} ≈ ${Math.round(krw).toLocaleString()}원</div>
+    <div style="font-size:13px;color:#64748b">카드 해외결제 수수료(~1.5%) 포함 시 약 ${Math.round(krw * 1.015).toLocaleString()}원</div>`;
+}
+
+['cur','amt','origin','duty'].forEach(id => document.getElementById(id).addEventListener('input', calcTax));
+['q-cur','q-amt'].forEach(id => document.getElementById(id).addEventListener('input', calcQuick));
+calcTax(); calcQuick();
+</script>
+<script src="/openpick-tracking.js" defer></script>
+</body></html>
