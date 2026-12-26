@@ -7,6 +7,7 @@ export const GET: APIRoute = ({ site }) => {
   const locales: Locale[] = ['en', 'ko'];
 
   const urls: string[] = [
+    `${base}/en/obs/study-pacing/`,
     `${base}/en/obs/starting-countdown/`,
     `${base}/en/obs/study-timer/`,
     ...locales.map((l) => `${base}/${l}/creator-tools/`),
