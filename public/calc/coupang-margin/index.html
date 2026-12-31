@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>쿠팡 윙·로켓그로스 마진 계산기 | OpenPick Tools</title>
+<meta name="description" content="쿠팡 카테고리 수수료, 풀필먼트/배송비, 광고비(ROAS)를 반영해 쿠팡 실제 정산 순이익을 계산합니다.">
+<link rel="canonical" href="https://tools.openpick.kr/calc/coupang-margin/">
+<meta property="og:title" content="쿠팡 윙·로켓그로스 마진 계산기">
+<meta property="og:description" content="쿠팡 카테고리 수수료, 풀필먼트/배송비, 광고비(ROAS)를 반영해 쿠팡 실제 정산 순이익을 계산합니다.">
+<meta property="og:url" content="https://tools.openpick.kr/calc/coupang-margin/">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"쿠팡 윙·로켓그로스 마진 계산기","url":"https://tools.openpick.kr/calc/coupang-margin/","applicationCategory":"BusinessApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"쿠팡 카테고리 수수료는 보통 몇 %인가요?","acceptedAnswer":{"@type":"Answer","text":"생활용품·잡화·의류 등 대부분 카테고리는 10.8%(VAT 별도 기준 약 11.88%) 수준입니다."}},{"@type":"Question","name":"손익분기 ROAS란 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"광고비를 썼을 때 적자가 나지 않는 최소 광고수익률(매출÷광고비)입니다."}}]}</script>
+<script defer src="/openpick-tracking.js"></script>
+<style>
+:root{--bg:#f8fafc;--card:#ffffff;--ink:#0f172a;--muted:#475569;--accent:#2563eb;--line:#e2e8f0}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header{background:#0f172a;color:#fff;padding:16px 20px}header .wrap{max-width:960px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header a{color:#fff;text-decoration:none;font-weight:700}header nav a{font-weight:500;font-size:14px;margin-left:14px;color:#cbd5e1}
+main{max-width:960px;margin:24px auto;padding:0 16px 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:18px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+h1{font-size:24px;margin:0 0 8px}h2{font-size:18px;margin:0 0 12px}.muted{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:#334155}
+input{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px}
+.res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:16px}
+.res-box{background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:14px}.res-box .k{font-size:12px;color:#1e40af;font-weight:600}.res-box .v{font-size:20px;font-weight:800;color:#0f172a;margin-top:4px}
+.cta{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:11px 18px;border-radius:10px;font-weight:700;font-size:14px;margin-top:8px}
+.badge{display:inline-block;background:#e2e8f0;color:#334155;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;margin-bottom:8px}
+.faq dt{font-weight:700;margin-top:12px}.faq dd{margin:4px 0 0;color:var(--muted);font-size:14px}
+.rel a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;background:#fff}
+.rel a:hover{border-color:var(--accent);color:var(--accent)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="/ko/">OpenPick Tools</a><nav><a href="/calc/">무료 계산기 20종</a><a href="/biz-tools/">사업자 도구</a><a href="/excel-pro/">엑셀 PRO</a><a href="/planners/">플래너</a><a href="/coloring/">색칠공부</a></nav></div></header>
+<main>
+  <div class="card">
+    <span class="badge">쇼핑몰·셀러</span>
+    <h1>쿠팡 윙·로켓그로스 마진 계산기</h1>
+    <p class="muted">쿠팡 카테고리 수수료, 풀필먼트/배송비, 광고비(ROAS)를 반영해 쿠팡 실제 정산 순이익을 계산합니다.</p>
+    <div class="grid" id="inputs">
+      <div><label for="price">쿠팡 판매가 (원)</label><input id="price" type="number" step="1" value="24900"></div><div><label for="cost">매입 원가 (원)</label><input id="cost" type="number" step="1" value="9500"></div><div><label for="fee">카테고리 수수료 (%)</label><input id="fee" type="number" step="0.1" value="10.8"></div><div><label for="fulfill">입출고·배송비 (원)</label><input id="fulfill" type="number" step="1" value="3500"></div><div><label for="ad">건당 광고비 (원)</label><input id="ad" type="number" step="1" value="2500"></div>
+    </div>
+    <div class="res-grid" id="results"></div>
+  </div>
+  <div class="card" style="background:#f0f9ff;border-color:#bae6fd">
+    <h2>엑셀 자동화 템플릿으로 한 번에 관리하세요</h2>
+    <p class="muted">매크로(VBA) 없이 순수 수식으로 동작하는 실무 엑셀 PRO 25종과 오프라인 계산기 패키지를 바로 확인할 수 있습니다.</p>
+    <a class="cta" href="/excel-pro/">셀러용 손익·정산 엑셀 PRO 보기 →</a>
+  </div>
+  <div class="card faq">
+    <h2>자주 묻는 질문 (FAQ)</h2>
+    <dl><dt>Q. 쿠팡 카테고리 수수료는 보통 몇 %인가요?</dt><dd>생활용품·잡화·의류 등 대부분 카테고리는 10.8%(VAT 별도 기준 약 11.88%) 수준입니다.</dd><dt>Q. 손익분기 ROAS란 무엇인가요?</dt><dd>광고비를 썼을 때 적자가 나지 않는 최소 광고수익률(매출÷광고비)입니다.</dd></dl>
+  </div>
+  <div class="card">
+    <h2>관련 무료 계산기</h2>
+    <div class="grid rel"><a href="/calc/smartstore-fee/">스마트스토어 수수료·순이익 계산기</a><a href="/calc/bep-calculator/">손익분기점(BEP) 판매량 계산기</a><a href="/calc/vat-calculator/">부가가치세(VAT 10%) 공급가액·세액 계산기</a><a href="/calc/freelancer-33/">프리랜서 3.3% 원천징수 실수령액 계산기</a><a href="/calc/severance-pay/">퇴직금 예상 계산기 (1년 이상 근무)</a><a href="/calc/annual-leave-pay/">미사용 연차수당 계산기</a></div>
+  </div>
+</main>
+<footer>© 2026 OpenPick Tools · 모든 계산은 브라우저 내에서 즉시 처리되며 서버로 전송되지 않습니다.</footer>
+<script>
+const won=n=>(isFinite(n)?Math.round(n).toLocaleString('ko-KR')+'원':'-');
+const num=n=>(isFinite(n)?Math.round(n).toLocaleString('ko-KR'):'-');
+const pct=n=>(isFinite(n)?n.toFixed(2)+'%':'-');
+const calcFn=(v)=>{const f=v.price*(v.fee/100);const net=v.price-v.cost-f-v.fulfill-v.ad;const m=v.price>0?(net/v.price*100):0;const bepRoas=net+v.ad>0?(v.price/(net+v.ad)*100):0;return [['쿠팡 수수료',won(f)],['예상 순이익',won(net)],['순마진율',pct(m)],['손익분기 ROAS',pct(bepRoas)]];};
+function run(){
+  const v={};
+  document.querySelectorAll('#inputs input').forEach(el=>v[el.id]=parseFloat(el.value)||0);
+  const rows=calcFn(v);
+  document.getElementById('results').innerHTML=rows.map(([k,val])=>'<div class="res-box"><div class="k">'+k+'</div><div class="v">'+val+'</div></div>').join('');
+}
+document.querySelectorAll('#inputs input').forEach(el=>el.addEventListener('input',run));
+run();
+</script>
+</body>
+</html>
