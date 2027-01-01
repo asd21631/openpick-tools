@@ -25,6 +25,93 @@ const defaultCategory = 'compress';
       : 'Compress images to 50KB/100KB, resize passport photos, format signatures, and combine images to A4 PDF—100% locally in your browser.'
   }
 >
+  {isKo && <Fragment>
+    <style is:inline>
+      #compact-tools {display:none}
+      @media(max-width:640px){
+      #compact-tools{display:block}
+      #compact-tools ~ :is(.hero,.tabs,.grid,section), #op-coupang-partner, .coupang-banner-wrap {display:none!important}
+      
+main.container{padding:0 16px;max-width:680px;margin:auto}
+header .nav{padding:0 16px;min-height:55px}
+header .nav-links{gap:11px;font-size:13px}
+
+.intro{padding:23px 0 17px}
+.intro span{font-size:12px;color:#71e2c1;font-weight:600}
+.intro h1{font-size:25px;letter-spacing:-1.2px;line-height:1.35;margin:6px 0}
+.intro p{color:#acbbcc;font-size:13px;line-height:1.6;margin:0}
+
+.top4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{padding:15px 13px;min-height:145px;box-sizing:border-box;border:1px solid #2b394e;background:linear-gradient(150deg,#1b2638,#111a28);border-radius:16px;display:flex;flex-direction:column;align-items:start;color:white;position:relative;text-decoration:none}
+.tile svg{width:34px;height:34px;box-sizing:border-box;stroke:var(--c);padding:6px;border-radius:10px;background:color-mix(in srgb,var(--c) 12%,transparent);stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;fill:none}
+.tile b{margin:12px 0 4px;font-size:15px;letter-spacing:-.6px}
+.tile span{font-size:12px;color:#b7c6da;line-height:1.5}
+.tile:not(.zip):after{content:"↗";color:#93a8c2;position:absolute;top:15px;right:15px}
+
+.zip div{display:flex;gap:4px;width:100%;margin-top:3px}
+.zip a{flex:1;text-align:center;padding:7px 0;background:#203d60;border-radius:7px;font-size:11px;color:#a9d6ff;font-weight:700}
+
+#directory{margin:23px 0 16px;font-size:17px;letter-spacing:-.5px}
+.collection{border:1px solid #29364a;border-radius:15px;overflow:hidden;background:#121a27}
+details+details{border-top:1px solid #273449}
+summary{cursor:pointer;display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;list-style:none;padding:17px 15px}
+summary::-webkit-details-marker{display:none}
+summary em{margin-left:auto;color:#9aacc3;font-size:12px;font-style:normal;font-weight:400}
+summary:after{content:'';width:7px;height:7px;border:solid #8d9fb8;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:-4px 3px 0 6px}
+details[open] summary:after{transform:rotate(225deg);margin-top:4px}
+
+.collection a{display:block;color:#c2d5ed;margin:0 14px;padding:12px 1px;font-size:13px;border-top:1px solid #233043;line-height:1.55}
+
+main .coupang-box{margin:20px 0 0!important;padding:13px!important;background:#141b28!important;border:1px solid #2b3649!important;border-radius:13px!important}
+main .coupang-header{display:flex;align-items:center;gap:6px;margin:0!important;justify-content:space-between}
+main .coupang-tag{color:#ffd3a6!important;background:#432e21!important;padding:4px 7px!important;font-size:11px!important}
+main .coupang-link{font-size:13px!important;color:#ffd4a7!important}
+main .coupang-notice{font-size:11px!important;color:#acb6c9!important;margin:9px 0 0!important;line-height:1.5!important}
+footer{margin:18px 0 0!important;padding:16px 0!important;font-size:11px!important}
+
+@media(max-width:355px){.tile{padding:12px 8px}
+.zip a{font-size:10px}
+.tile b{font-size:14px}
+header .nav-links{gap:6px;font-size:11px}
+.intro h1{font-size:22px}
+}
+
+ }
+    </style>
+    <div id="compact-tools"><div class="intro"><span>무료 · 서버 업로드 없이 변환</span><h1>자주 쓰는 파일 변환 도구</h1><p>사진 용량부터 제출 규격까지 브라우저에서 바로 맞추세요.</p></div><div class="top4"><div class="tile zip" style="--c: #80bfff;"><svg viewBox="0 0 24 24"><path d="M9 3v6H3M15 3v6h6M9 21v-6H3M15 21v-6h6"></path></svg><b>이미지 압축</b><div><a href="/ko/compress-image/to-50kb/" data-category="compress">50KB</a>
+<a href="/ko/compress-image/to-100kb/" data-category="compress">100KB</a>
+<a href="/ko/compress-image/to-200kb/" data-category="compress">200KB</a>
+</div></div><a class="tile" href="/ko/resize-photo/35x45-mm/" style="--c: #78e0c3;"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3ZM8 9a4 4 0 1 0 8 0 4 4 0 1 0-8 0M5 21a7 7 0 0 1 14 0"></path></svg><b>증명·여권사진</b><span>3.5 × 4.5cm 규격</span></a>
+<a class="tile" href="/ko/images-to-pdf/a4/" style="--c: #ffb69d;"><svg viewBox="0 0 24 24"><path d="M5 2h10l5 5v15H5ZM14 2v6h6M9 13h7M9 17h5"></path></svg><b>사진 → PDF</b><span>여러 장을 A4 한 파일로</span></a>
+<a class="tile" href="/ko/heic-to-jpg/batch/" style="--c: #c2a4ff;"><svg viewBox="0 0 24 24"><path d="M3 7h17l-4-4M21 17H4l4 4"></path></svg><b>HEIC → JPG</b><span>아이폰 사진 일괄 변환</span></a>
+</div><h2 id="directory">전체 도구 둘러보기</h2><div class="collection"><details><summary>사진·문서 변환<em>6개</em></summary><a href="/ko/resize-signature/to-20kb/" data-category="id-sign">서명 이미지 20KB 규격 변환</a>
+<a href="/ko/pdf-to-jpg/300dpi/" data-category="pdf-heic">PDF 페이지별 고화질 JPG 추출</a>
+<a href="/ko/sns-resize/youtube-thumbnail/" data-category="sns">유튜브 썸네일 규격 변환 (1280×720)</a>
+<a href="/ko/sns-resize/instagram-square/" data-category="sns">인스타그램 정사각형 변환 (1080×1080)</a>
+<a href="/ko/sns-resize/smartstore-product/" data-category="sns">쇼핑몰 대표이미지 변환 (1000×1000)</a>
+<a href="/sheet/">PDF 발주서 엑셀 변환 · 주문 대조</a>
+</details><details><summary>사업·업무·공공정보<em>13개</em></summary><a href="/biz-tools/">소상공인·셀러 무료 사업 계산기 &amp; 업무 도구</a>
+<a href="/excel-pro/">비즈니스 실무 엑셀 템플릿 PRO 25종 카탈로그</a>
+<a href="/ai-models/">실시간 AI 모델 API 가격표 &amp; 무료 LLM</a>
+<a href="/fx/">실시간 환율 &amp; 해외직구 관부가세 계산기</a>
+<a href="/grants/">전국 소상공인·중소기업 지원사업 모음</a>
+<a href="/bids/">광양·순천·여수 용역·공사 입찰 공고</a>
+<a href="/slots/">공공 체육·캠핑 예약 빈자리 모니터</a>
+<a href="/cost/">AI·클라우드 비용 비교기</a>
+<a href="/report/">시공·청소 현장 완료 보고서</a>
+<a href="/cleaning-bid/">청소업체 입찰 견적기 (EN)</a>
+<a href="/embroidery-calc/">자수 대량주문 마진 계산기 (EN)</a>
+<a href="/airbnb-guide/">에어비앤비 체크인 가이드 &amp; ROI (EN)</a>
+<a href="/n8n-packs/">n8n 업무 자동화 10종 팩 (EN)</a>
+</details><details><summary>콘텐츠·취미·생활<em>7개</em></summary><a href="/ko/creator-tools/">해외 크리에이터 도구 비교</a>
+<a href="/coloring/">연령별 무료 색칠공부 도안 · PDF 책 만들기</a>
+<a href="https://openpick-art.printify.me/" target="_blank" rel="noopener noreferrer">OpenPick 미니멀 아트 포스터·노트·에코백 스토어</a>
+<a href="/planners/">무료 한글 A4 라이프 플래너 PDF 10종 모음</a>
+<a href="/overlay/">OBS 방송 오버레이 팩</a>
+<a href="/soundboard/">스트리머 무료 사운드보드</a>
+<a href="/sudoku/">오늘의 데일리 스도쿠</a>
+</details></div></div>
+  </Fragment>}
   <section class="hero" style="margin-bottom: 18px;">
     <span class="badge">{isKo ? '서버 업로드 0% · 무료' : 'Zero Uploads · 100% Local'}</span>
     <h1>
